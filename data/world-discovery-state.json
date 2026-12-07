@@ -309,5 +309,12 @@
     "systemId": "frontier",
     "orbitSlot": 4,
     "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier"
+  },
+  "zero-stagehouse": {
+    "url": "https://zero.alirezaafshan.com",
+    "everHealthy": true,
+    "failedSince": null,
+    "systemId": "frontier",
+    "orbitSlot": 5
   }
 }

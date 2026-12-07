@@ -549,6 +549,19 @@
     "orbitSlot": 6
   },
   {
+    "id": "zero-stagehouse",
+    "name": "Zero & PAL Stagehouse",
+    "kind": "Public project",
+    "url": "https://zero.alirezaafshan.com",
+    "description": "One-way public glass window into Zero's White Plastic Box and @pal.delve.town, plus PAL's 24/7 sovereign Stagehouse automations.",
+    "relationship": "owned",
+    "hosting": "first-party",
+    "status": "live",
+    "glyph": "✦",
+    "systemId": "frontier",
+    "orbitSlot": 5
+  },
+  {
     "id": "zombies",
     "name": "Nightfall Bunker",
     "kind": "Public project",

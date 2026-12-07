@@ -38,5 +38,9 @@
   "liaison": {
     "terrain": "garden",
     "label": "Working tool"
+  },
+  "zero-stagehouse": {
+    "terrain": "folds",
+    "label": "Creative studio"
   }
 }
