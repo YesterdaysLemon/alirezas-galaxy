@@ -1489,5 +1489,74 @@
       "systemId": "frontier",
       "orbitSlot": 5
     }
+  },
+  {
+    "id": "zero-stagehouse",
+    "classifiedAt": "2026-12-08T21:58:44.359Z",
+    "model": "jev-1.13.0",
+    "requestSha256": "e76ae7d78bf9b6a88412ec05cd777658459478a2e4bbff0d7e39b3d4822f494b",
+    "answers": {
+      "family": {
+        "choice": "tools-and-infrastructure",
+        "confidence": 0.61,
+        "probabilities": {
+          "patterns-and-life": 0.02,
+          "curiosity-and-play": 0.1,
+          "tools-and-infrastructure": 0.65,
+          "ideas-and-inquiry": 0.01,
+          "worlds-and-games": 0.04,
+          "places-and-maps": 0.03,
+          "machines-and-minds": 0.09,
+          "images-and-motion": 0,
+          "none-of-these": 0.06
+        }
+      },
+      "kind": {
+        "choice": "folds",
+        "confidence": 0.35,
+        "probabilities": {
+          "ocean": 0,
+          "garden": 0,
+          "desert": 0.01,
+          "folds": 0.46,
+          "culture": 0.43,
+          "gas": 0.1
+        }
+      },
+      "label": {
+        "choice": "studio",
+        "confidence": 0.33,
+        "probabilities": {
+          "browser-game": 0,
+          "simulation": 0.15,
+          "explainer": 0,
+          "essay": 0,
+          "journal": 0,
+          "museum": 0.23,
+          "tool": 0.01,
+          "infrastructure": 0.18,
+          "studio": 0.39,
+          "music": 0.01,
+          "visual": 0.03,
+          "atlas": 0
+        }
+      },
+      "theme": {
+        "choice": "sound-and-stage",
+        "confidence": 0.99,
+        "probabilities": {
+          "sound-and-stage": 0.99,
+          "words-and-stories": 0.01,
+          "money-and-markets": 0,
+          "bodies-and-health": 0
+        }
+      }
+    },
+    "rehome": true,
+    "decision": {
+      "place": "frontier",
+      "reason": "family-full",
+      "stayed": "frontier/5"
+    }
   }
 ]
