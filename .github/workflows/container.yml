@@ -14,12 +14,27 @@ permissions:
 
 concurrency:
   group: container-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   IMAGE_NAME: ghcr.io/yesterdayslemon/alirezas-galaxy
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit --incremental false
+      - run: npm run test:unit
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -61,21 +76,42 @@ jobs:
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       github.ref == 'refs/heads/main' &&
       vars.DEPLOY_ENABLED == 'true'
-    needs: build
+    needs: [validate, build]
     runs-on: ubuntu-latest
     steps:
-      - name: Request signed VPS deployment
+      - name: Request signed VPS deployment and wait for terminal receipt
         env:
           DEPLOY_WEBHOOK_SECRET: ${{ secrets.DEPLOY_WEBHOOK_SECRET }}
+          DEPLOY_WEBHOOK_URL: https://deploy.alirezaafshan.com/deploy/galaxy-menu
+          DEPLOY_EVENT: push
+          DEPLOY_BRANCH: main
+          DEPLOY_REPOSITORY: ${{ github.repository }}
+          DEPLOY_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           test -n "$DEPLOY_WEBHOOK_SECRET"
-          payload="$(node -e 'const payload = { event: "push", branch: "main", repo: process.env.GITHUB_REPOSITORY, sha: process.env.GITHUB_SHA }; process.stdout.write(JSON.stringify(payload));')"
+          test -n "$DEPLOY_WEBHOOK_URL"
+          payload="$(node -e 'const payload = { event: process.env.DEPLOY_EVENT, branch: process.env.DEPLOY_BRANCH, repo: process.env.DEPLOY_REPOSITORY, sha: process.env.DEPLOY_SHA }; process.stdout.write(JSON.stringify(payload));')"
           signature="$(node -e 'const crypto = require("crypto"); const payload = process.argv[1]; const secret = process.env.DEPLOY_WEBHOOK_SECRET.trim(); process.stdout.write("sha256=" + crypto.createHmac("sha256", secret).update(payload).digest("hex"));' "$payload")"
-          curl --fail --show-error --silent \
-            --request POST \
+          response="$(curl --fail-with-body --show-error --silent --max-time 30 \
+            --request POST "$DEPLOY_WEBHOOK_URL" \
             --header 'Content-Type: application/json' \
-            --header 'X-GitHub-Event: push' \
+            --header "X-GitHub-Event: $DEPLOY_EVENT" \
             --header "X-Hub-Signature-256: $signature" \
-            --data "$payload" \
-            https://deploy.alirezaafshan.com/deploy/galaxy-menu
+            --data "$payload")"
+          job_id="$(node -e 'const r=JSON.parse(process.argv[1]);if(r.skipped){console.error("Deploy Manager skipped request; verify repository, branch and event allowlist");process.exit(1)}if(!r.job?.id||!r.receipt){console.error("Deploy Manager returned no job receipt");process.exit(1)}if(r.job.sha!==process.env.DEPLOY_SHA){console.error("Deploy Manager accepted SHA mismatch");process.exit(1)}process.stdout.write(r.job.id)' "$response")"
+          receipt_url="$(node -e 'const r=JSON.parse(process.argv[1]);const w=new URL(process.argv[2]);const u=new URL(r.receipt,w.origin);if(u.origin!==w.origin||u.pathname!=="/api/releases/"+r.job.id){console.error("Invalid Deploy Manager receipt URL");process.exit(1)}process.stdout.write(u.href)' "$response" "$DEPLOY_WEBHOOK_URL")"
+          echo "Deploy Manager accepted job $job_id — polling $receipt_url for terminal health-checked cutover"
+          for attempt in $(seq 1 600); do
+            job="$(curl --fail-with-body --silent --show-error --max-time 30 "$receipt_url")"
+            status="$(node -e 'const r=JSON.parse(process.argv[1]);if(r.job?.id!==process.argv[2]){console.error("Deploy Manager receipt identity mismatch");process.exit(1)}process.stdout.write(r.job.status??"unknown")' "$job" "$job_id")"
+            case "$status" in
+              succeeded) echo "Deploy Manager job $job_id succeeded"; exit 0 ;;
+              failed|rolled-back|interrupted) echo "Deploy Manager job $job_id ended with $status" >&2; exit 1 ;;
+              queued|running) ;;
+              *) echo "Deploy Manager job $job_id has unknown status: $status" >&2; exit 1 ;;
+            esac
+            sleep 2
+          done
+          echo "Deploy Manager job $job_id exceeded the receipt polling limit" >&2
+          exit 1

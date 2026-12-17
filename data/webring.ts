@@ -60,4 +60,14 @@ export const webring: WebringNeighbor[] = [
     iconSrc: 'https://superdark.antikythera.org/favicon-32x32.png',
     glyph: '◇',
   },
+  {
+    id: 'a11ce',
+    name: 'a11ce',
+    url: 'https://a11ce.com/',
+    description:
+      "Sophia's corner of the web: essays, Katbot, wargames, and Aetherworld.",
+    kind: 'friend',
+    iconSrc: 'https://a11ce.com/favicon.ico',
+    glyph: '⨳',
+  },
 ];
