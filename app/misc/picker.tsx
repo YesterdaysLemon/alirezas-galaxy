@@ -114,10 +114,10 @@ function Inspector({ item, animated, origin, toggle }: {
       <div className="mx-caption" aria-live="polite">
         <h2>{item.name}</h2><span>{item.width} × {item.height}</span>
       </div>
-      <div className="mx-hologram" key={src}>
+      <div className="mx-hologram">
         <span className="mx-beam" />
         <span className="mx-pad" />
-        <a href={src} aria-label={`Open ${item.name} at actual size`}>
+        <a key={src} href={src} aria-label={`Open ${item.name} at actual size`}>
           <Image unoptimized width={item.width * scale} height={item.height * scale} src={src} alt={`Alireza’s Galaxy — ${item.name}`} />
         </a>
       </div>

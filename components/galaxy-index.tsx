@@ -353,6 +353,7 @@ export function GalaxyIndex({
         alpha: false,
         depth: true,
         stencil: false,
+        preserveDrawingBuffer: scenery,
         powerPreference: embedded || scenery ? 'low-power' : 'high-performance',
       });
     } catch {
@@ -1129,6 +1130,7 @@ export function GalaxyIndex({
     intersectionObserver.observe(stage);
 
     const onVisibilityChange = syncVisibility;
+    if (scenery) renderer.domElement.addEventListener('webglcontextrestored', syncVisibility);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     // Place both galaxies for the current travel state. The first solar frame
@@ -1758,6 +1760,7 @@ export function GalaxyIndex({
       enterSolarRef.current = () => undefined;
       if (animationFrame) cancelAnimationFrame(animationFrame);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (scenery) renderer.domElement.removeEventListener('webglcontextrestored', syncVisibility);
       reducedMotionQuery.removeEventListener('change', onReducedMotionChange);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
