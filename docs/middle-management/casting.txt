@@ -1,0 +1,8 @@
+House experiment 01 / 17 December 2026
+Four fresh isolated assistant roles (two per instruction, one attempt each, no tools).
+All on seed 105, same environment tape, all aware of the shipping contract.
+Two show gross stamped units at review, two show delivered units.
+Prediction before asking: the press review pair will ship fewer widgets on average than the dock review pair.
+Primary measure is arithmetic mean final shipments of the two scripts per condition. Strict inequality.
+Secondary data: gross, scrap, payroll, and the chosen staffing policies. One seed, no generalization.
+Script: 12 entries, H = hire, B = build, S = ship, R = reserve. Manager code both (X), Pip (P), Kit (K), neither (N).

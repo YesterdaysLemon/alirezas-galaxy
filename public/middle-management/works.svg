@@ -1,0 +1,344 @@
+<svg id="running" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 185" role="img">
+<title>The mouse works</title>
+<desc>Steam curls above the brick chimneys. Mice fire the boiler, throw a lever, and assemble widgets on the line while their manager signs a stack of papers.</desc>
+<style>
+#works{fill:#fffef9;stroke:#24221e;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.n{fill:none}.i{fill:#24221e}.p{fill:#fffef9}.r{fill:#dc3a22}.s{stroke:none}.l{stroke-width:.85}.m{stroke-width:1.25}.b{stroke-width:2.3}.k{stroke:#fffef9}.v{stroke:#dc3a22}
+.h{fill:url(#hatch)}.d{fill:url(#shade)}.e{fill:url(#etch)}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){svg:target #spokes{animation:turn 5s linear infinite}}
+</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+  <path d="M-1 5L5-1M2 6L6 2M-2 2L2-2" stroke="#24221e" stroke-width=".85" stroke-linecap="butt"/>
+ </pattern>
+ <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse">
+  <path d="M-1 7L3-1M1 8L6-2M4 7L8-1" stroke="#24221e" stroke-width="1.15" stroke-linecap="butt"/>
+ </pattern>
+ <pattern id="etch" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M-1-.8l5 5M2-.8l2 2M-1 2.2l2 2" stroke="#24221e" stroke-width=".74" stroke-linecap="butt"/>
+ </pattern>
+ <g id="bay">
+  <path class="m" d="M0 40L104 2v39H0Z"/>
+  <path class="h l" d="M81 14l20-8v33H81ZM56 23l12-5v21H56ZM21 36l15-6v9H21Z"/>
+  <path class="n m" d="M2 43L103 6M75 17v22M78 16v22M53 24v15M38 30v8M70 18v21M95 10v29"/>
+  <path class="n l" d="M39 33l4 6m-1-7l4 6m-1-8l6 8m-2-10l4 5M84 32l9-16M86 37l7-12M63 34l5-8"/>
+  <path class="i" d="M-2 39L104 0l2 3L1 41Z"/>
+  <path d="M101 5l4-1v38h-4Z"/>
+  <path class="m" d="M0 39h104v5H0z"/>
+  <path class="i s" d="M1 43h103v3H1z"/>
+  <path class="m" d="M73 46h7l23 21v6Zm29-1h-9l8 8 2 4ZM6 69v-6l20-17h6Z"/>
+  <path class="m" d="M101 45h6v82h-6z"/>
+  <path class="h s" d="M101 47h5v77h-5z"/>
+  <path class="i s" d="M105 47h2v79h-2zM17 47h20l-4 2H20z"/>
+  <path class="l n" d="M84 46l12 10M89 46l9 8M40 41h46M2 41h14"/>
+  <circle cx="103.6" cy="41.5" r=".9" class="i s"/>
+ </g>
+ <g id="vent" class="m">
+  <path d="M0 27V9Q2 0 11 0Q21 0 22 9v18Z"/>
+  <path class="h" d="M3 27V9Q5 3 11 3Q18 3 19 9v18Z"/>
+  <path class="n" d="M11 3v24M3 11h16M3 19h16"/>
+ </g>
+ <g id="bolt"><circle cx="0" cy="0" r="1.45" class="i s"/><circle cx="-.4" cy="-.45" r=".55" class="p s"/></g>
+ <g id="rivetbar">
+  <use xlink:href="#bolt"/><use xlink:href="#bolt" x="11"/><use xlink:href="#bolt" x="22"/><use xlink:href="#bolt" x="33"/><use xlink:href="#bolt" x="44"/>
+ </g>
+ <g id="foot">
+  <path class="i" d="M-7 0l-4 12h-4v4h29v-4h-4L6 0Z"/>
+  <path class="n k l" d="M-4 1l-3 9m6-9l-3 9m3-1l2-7m-11 11h16"/>
+ </g>
+ <g id="roller">
+  <circle r="7.25" class="m"/><circle r="4.2" class="h l"/><circle r="1.7" class="i s"/>
+ </g>
+ <g id="rollers">
+  <use xlink:href="#roller"/><use xlink:href="#roller" x="21"/><use xlink:href="#roller" x="42"/><use xlink:href="#roller" x="63"/>
+ </g>
+ <g id="nut">
+  <path class="i" d="M-15 0l7-12h18l7 12-7 12H-8Z"/>
+  <path class="r" d="M-15 0l7-12H5l7 12-7 12H-8Z"/>
+  <path class="h s" d="M-15 0l6 10L7-9l5 9-7 12H-8Z"/>
+  <circle cx="-1.5" cy="0" r="6.2" class="i m"/>
+  <path class="p s" d="M-3.5-5.1A5.5 5.5 0 0 1-3.5 5Q1 0-3.5-5.1"/>
+  <path class="n k l" d="M-12-1l5-9h9M9-10l5 9m0 3l-4 7"/>
+ </g>
+ <g id="crate">
+  <path d="M0 0l10-4 31 1v29l-10 4H0Z"/>
+  <path class="d" d="M31 0l10-3v29l-10 4Z"/>
+  <path d="M0 0h31v30H0z"/>
+  <path class="h m" d="M3 4h25v22H3Z"/>
+  <path d="M3 4h4l21 18v4h-4L3 8Zm25 0h-5L3 22v4h4L28 8Z"/>
+  <path class="m n" d="M1 2h29M1 28h29M32 5l8-3m-8 23l8-3"/>
+  <path class="r m" d="M13 0l10-4 6 .2L19 0v8l-3-2-3 2Z"/>
+ </g>
+</defs>
+<g id="works">
+<!-- Broken floorboards and cast shadows -->
+<g class="n">
+ <path d="M8 167h65m5 0h419m15 0h132m11 0h290"/>
+ <path class="m" d="M22 170h174m6 0h82m13 0h71m35 0h33m-8 0h138m21 0h116m6 0h196m3 0h25"/>
+ <path class="l" d="M38 174h42m12 0h52m-78 3h63m64-4h105m-91 3h46m25 0h72m16-3h95m45 1h108m-74 3h32m44-4h43m-8 3h88m45-3h125m-89 4h28m68-4h33"/>
+</g>
+<path class="h s" d="M17 166l18-6 288 3 42 1 16 8-255-1-40 5-44-3ZM374 166l86-5 73 7 141-6 70 6-29 6-112-3-68 2-46-3-105 3ZM752 168l41-8 106-2 39 9-49 9-50-3-56 2Z"/>
+<!-- Boiler smoke in the morning wind -->
+<g class="n">
+ <path d="M151 24c7-8-4-15-13-13-2-6-15-9-20-4-4-6-18-5-20 1-9-6-16-3-20 1-9-2-13 3-22 0M137 24c1-6-12-3-15-8-4 4-10 3-14-1-3 4-9 4-14 1-5 3-13-1-18 0"/>
+ <path class="l" d="M125 12c7-5 11 2 8 4m-22-5c3-6 11-3 10 1m-28-2c-4 2-7-3-11 2m-19 1c3 1 9-2 13 0M135 15q10-4 12 6m-4-4q6-2 6 2M51 8l-5-2M70 18h-5"/>
+ <path d="M96 55c9-8-1-15-9-13-3-8-13-7-17-4-7-8-19-9-24-4-7-5-13 1-17-2s-9-2-11-1M82 55c-2-5-7-2-9-7-5 3-12 0-13-3-7 4-14 1-17-3-9 3-10-4-19-3"/>
+ <path class="l" d="M90 53c4-6-5-9-8-5 3-1 6 0 6 3M75 43c2-4 9 0 6 2M53 38c6-2 8 4 13 3m-31-5q4 3 11 1m-33-4l-5-2m12 8h-4M55 52c5 0 7-3 12 0"/>
+</g>
+<path class="h s" d="M80 54l-9-8-10 2-13-6 13-1 10 3 7-2 8 4 6 9ZM138 24l-18-10-9 2-4-4 16-2 9 5 6-2 9 10Z"/>
+<!-- Brickwork -->
+<g>
+ <path d="M69 111l8-53h21l7 53Z"/>
+ <path class="d s" d="M88 59h10l7 48-17-2Z"/>
+ <path class="r" d="M74 54h27v6H74ZM75 71h25l1 10H73Z"/>
+ <path class="i s" d="M77 60h22v3H77z"/>
+ <path class="l n" d="M76 66h22M80 63v3m7 1v3M73 85h27M85 82v3m-7 0v4M77 77h10m-5-4v4"/>
+ <path d="M119 111l9-82h26l10 82Z"/>
+ <path class="h s" d="M131 29h22l10 81h-21l-3-69Z"/>
+ <path class="d s" d="M147 30h7l9 79h-9z"/>
+ <path class="r" d="M126 23h31v7h-31ZM126 41h29l1.5 11H125ZM123.5 64h35l1 10H122Z"/>
+ <path class="i s" d="M128 30h26l.2 4h-26.5ZM127 43h29v2h-29ZM123 64h36v2h-36Z"/>
+ <path class="n l" d="M129 26h26M128 37h23m-19-3v3m8 0v3m-14 7h19m-13-2v2m5 0v4m-11 5h27m-23-4v4m7 0v4m-10 0h15m-12 0v4m-6 5h17m-10-3v3m6 0v5m-13 5h24m-17-5v5m7 0v4m-15 0h14"/>
+ <path class="e s" d="M143 23h13l1 8h-14zM144 41h11l2 10h-12ZM146 64h13l1 10h-14Z"/>
+</g>
+<!-- High windows and open trusses -->
+<path d="M39 109V93l24-14 47 12 62-26 55 21v54H39Z"/>
+<path class="h m" d="M39 93l24-14 47 12 62-26 55 21-3 5-52-21-61 27-48-13-24 14Z"/>
+<use xlink:href="#vent" x="47" y="96"/>
+<use xlink:href="#vent" x="160" y="81"/>
+<g transform="translate(174 31)">
+ <use xlink:href="#bay"/><use xlink:href="#bay" x="104"/><use xlink:href="#bay" x="208"/><use xlink:href="#bay" x="312"/><use xlink:href="#bay" x="416"/>
+ <path d="M520 1l84 40v5h-82v-5h69l-71-34Z"/>
+ <path class="i s" d="M524 3l84 37-2 3-82-37ZM527 44h74v3h-74Z"/>
+ <path class="n m" d="M528 19l45 21m-36-17v17m3-15v15m12-9v9m4-7v7"/>
+ <path class="h m" d="M527 10l65 30h-14l-51-24Z"/>
+</g>
+<g class="n m">
+ <path d="M278 79q50 27 103 0m-103 0q44 15 79 6M489 79q24 19 59 0m-59 0q14 21 41 7M699 78q14 14 35 7"/>
+ <path class="l" d="M174 83h74m-55 4h48m189-65h70m-45-4h29M203 27h23m-49-5h27M370 45h19m249-26h33m10 0h10m-29-4h11"/>
+</g>
+<!-- Steam drum and firebox -->
+<use xlink:href="#foot" x="95" y="151"/><use xlink:href="#foot" x="153" y="151"/>
+<path class="b" d="M71 152v-34q0-28 29-28h46q27 0 27 28v34Z"/>
+<path class="h s" d="M73 151v-36l14-17-6 20v33ZM141 91c26 7 15 37 12 58h20V97Z"/>
+<path class="d m" d="M68 148h111v6H68zM71 111h102v5H71z"/>
+<path class="n b" d="M83 108V92q0-13 13-13h66q17 0 17 17v28h-8V97q0-10-10-10H97q-6 0-6 6v15Z"/>
+<path class="p" d="M83 108V92q0-13 13-13h66q17 0 17 17v28h-8V97q0-10-10-10H97q-6 0-6 6v15Z"/>
+<path class="n l" d="M89 105V92q0-7 8-7h66q11 1 11 13v4"/>
+<path class="h m" d="M98 77h5v12h-5ZM144 77h5v12h-5ZM81 105h12v6H81Z"/>
+<path class="i" d="M102 148v-13c0-23 39-23 39 0v13Z"/>
+<path class="n m" d="M98 145v-11c0-26 47-26 47 0v12M84 122v21m4-21v21m4-22v22"/>
+<path class="r s" d="M108 145c-6-5-1-11 1-13-1 5 2 7 3 7 0-6 10-9 7-16 7 3 3 10 7 11 2-1 4-3 3-7 12 12 4 18 4 18Z"/>
+<path class="p s" d="M115 145c-1-5 4-5 4-10l3 5 3-3 3 8Z"/>
+<path class="n k m" d="M106 146h31m-28-2h26"/>
+<use xlink:href="#rivetbar" x="75" y="113.5"/><use xlink:href="#rivetbar" x="131" y="113.5"/>
+<use xlink:href="#rivetbar" x="74" y="151"/><use xlink:href="#rivetbar" x="124" y="151"/>
+<g transform="translate(122 100)">
+ <circle r="16" class="i"/><circle r="13.8"/><path class="n m" d="M-10 5l2-1m-3-4h3m-2-5l2 1m1-4l2 2M0-11v3M6-9L5-7M11 0H8m2 5L8 4"/>
+ <path class="r s" d="M-5 5L10-7 0 3Z"/><circle r="2" class="i s"/><path class="n l" d="M-4 7h8"/>
+</g>
+<!-- Little fireman -->
+<g>
+ <path class="n b" d="M29 146C9 148 10 164 4 157c-4-5 5-12 9-16"/>
+ <path d="M32 149q4 10 19 12 4 2 1 5H28q-5-4-4-15ZM43 149l10 9q11-2 10 6H46l-10-12Z"/>
+ <path class="i" d="M26 121Q10 131 21 154l15 3 4-7 2 3 11-7-7-20Z"/>
+ <path class="n k l" d="M20 143l7-9m-7 13l9-9m-8 12l9-9m-6 10l5-5m3 8l5-8"/>
+ <path d="M39 127l9-8q3 1 5 5l14-2q1-6 5-5l1 5q9-2 6 3t-12 3l-17 5"/>
+ <path class="r" d="M28 119l14-3 6 8-17 8Z"/>
+ <circle cx="44" cy="99" r="9"/>
+ <path d="M24 113q-2-18 16-17 11 0 15 11l10 6q0 7-10 9-16 5-26-3"/>
+ <path class="h s" d="M25 107l12 10 20 4q-18 7-30-3Z"/>
+ <path d="M35 109C39 99 28 91 20 96s-7 18 6 20"/>
+ <path class="e m" d="M22 111c-6-4-2-13 5-10q5 2 4 8c-3-3-7-1-9 2Z"/>
+ <path class="r" d="M27 97c3-10 18-13 24-4 11 0 12 3 2 5l-19 3Z"/>
+ <path class="n m" d="M34 98l16-5m-3 11l4-1m0 14q4 3 9 0M57 114l12-4m-10 6l12 2M44 121l4-1"/>
+ <ellipse cx="50" cy="109" rx="2.2" ry="2.9" class="i s"/><ellipse cx="65" cy="113" rx="3.2" ry="2.7" class="i s"/>
+ <path d="M30 133q-1-7 7-6l12 9 16-1q5-6 7-3v3q9-2 7 4-1 3-14 2l-18 4Z"/>
+ <path class="h m" d="M30 133q0 6 17 12l14-3-1-7-13 2-11-7"/>
+ <path class="n l" d="M64 135l1 7m7-4h6m-39 24h9m-13 1h-4"/>
+</g>
+<!-- Reciprocating engine -->
+<use xlink:href="#foot" x="199" y="151"/><use xlink:href="#foot" x="272" y="151"/>
+<path class="h" d="M161 157l25-31h98l14 31Z"/>
+<path class="i" d="M160 155h141v7H160Z"/>
+<path class="n k l" d="M164 157h132m-127 2h79"/>
+<path d="M244 106h52v28h-52z"/>
+<path class="d m" d="M246 118h49v15h-49zM257 104h5v31h-5zM290 104h6v31h-6z"/>
+<path class="n m" d="M263 109h25m-25 4h25m-25 3h25"/>
+<path d="M269 104V93h-10V82h6v6h10v16Z"/>
+<g transform="translate(218 120)">
+ <circle cx="-6" r="43" class="i b"/>
+ <circle r="44" class="r b"/>
+ <circle r="40" class="n l"/>
+ <circle r="36" class="i"/>
+ <circle cx="2" cy="-1" r="33" class="p"/>
+ <g id="spokes">
+  <g id="arm">
+   <path d="M-7-4Q-2-31-9-33l15-1Q2-30 7-4ZM-7 4Q-2 31-9 33l15 1Q2 30 7 4Z"/>
+   <path class="i s" d="M-6-6l2-24 1 2-1 22ZM-6 6l2 24 1-2-1-22Z"/>
+  </g>
+  <use xlink:href="#arm" transform="rotate(60)"/><use xlink:href="#arm" transform="rotate(120)"/>
+  <g class="i s" id="pair"><circle cy="-40" r="1.4"/><circle cy="40" r="1.4"/></g>
+  <use xlink:href="#pair" transform="rotate(30)"/><use xlink:href="#pair" transform="rotate(60)"/><use xlink:href="#pair" transform="rotate(90)"/><use xlink:href="#pair" transform="rotate(120)"/><use xlink:href="#pair" transform="rotate(150)"/>
+ </g>
+ <path class="n k m" d="M-40-11q3-13 16-23m4-3l4-2M20 36q12-6 18-21"/>
+ <circle r="11" class="i"/><circle r="8" class="h"/>
+ <path d="M0-4l60 1q5 3 0 6L0 4Z"/>
+ <path d="M-3-5h6l3 5-3 5h-6l-3-5Z"/><circle r="2" class="i s"/>
+ <path class="n l" d="M11 1h43"/>
+</g>
+<!-- Clutch and operator -->
+<path class="i" d="M300 159v-20l13-8 12 9v19Z"/>
+<path class="n k l" d="M303 143l10-8m-10 13l14-11m-14 16l17-14m-14 16l16-13"/>
+<path d="M294 159h35v7h-35Z"/>
+<path d="M309 144l5-39 4 1-3 38Z"/>
+<circle cx="312" cy="144" r="5" class="h"/>
+<circle class="r" cx="317" cy="104" r="5.5"/>
+<g>
+ <path class="n b" d="M360 144c22-3 13 20 39 18 10-1 7-10 1-8"/>
+ <path d="M351 150l-7 14q-24 6-22-1 0-3 12-5l7-11ZM362 148l4 15q1 5-18 3c-3-1-5-5 6-7l-6-10"/>
+ <path class="i" d="M352 117q14 4 17 25l-2 12-16 2-1-5-5 5-15-6 7-22Z"/>
+ <path d="M339 120l-13 2-7-5-1-5q-4-3-4 2-9-3-7 3 1 6 10 6l8 8 18-2"/>
+ <path d="M345 118l-10 18 17 6 6-20Z"/>
+ <path class="r" d="M341 120l-5 9 8 1 3-7Z"/>
+ <path class="n k l" d="M364 143l-5 10m7-13l-1 9m-7-8l-6 10m-16-5l5 3"/>
+ <circle cx="338" cy="98" r="9"/>
+ <path d="M351 122q-17 6-29-5l-3-6 7-3q5-14 20-13 21 0 17 19l-4 6"/>
+ <path class="h s" d="M326 117l17 2 15-9 3 10q-18 9-35-3Z"/>
+ <path class="i" d="M326 99c-8-1-10 4-1 4l23-4 11-5q-3-11-18-9-6 1-15 14Z"/>
+ <path class="n k l" d="M330 97l13-3 7 1m-16-2l7-5m-2 5l8-6m-3 5l6-4"/>
+ <path d="M347 108c-5-13 11-21 19-11q8 14-9 18"/>
+ <path class="e m" d="M352 106q-1-9 8-8c7 3 4 11-2 12q1-5-6-4Z"/>
+ <ellipse cx="334" cy="108" rx="2.4" ry="3.1" class="i s"/>
+ <ellipse cx="319" cy="111" rx="3.3" ry="2.6" class="i s"/>
+ <path class="n m" d="M323 116q7 3 12-1m-3-11l4-1m-13 9l-15-5m16 7l-15 2"/>
+ <path d="M353 124c8-2 11 6 3 12l-14 6-17-10q-14-1-12-6l2-3q3-1 7 2l1-4q3-3 5 5l13 4Z"/>
+ <path class="h m" d="M357 126q7 8-15 16l-13-8 4-6 9 4Z"/>
+ <path class="n l" d="M328 126l-3 6m-9-5l4 1m28 2l-4 6m-13 27h8m17 0h6"/>
+</g>
+<!-- The press -->
+<path class="i" d="M440 145V86h57v48h-10V99h-35v45Z"/>
+<path class="h" d="M444 135V85h50v50h-5V97h-40v38Z"/>
+<path d="M457 96h24v12h-24Z"/>
+<path class="d" d="M471 97h10v12h-10ZM451 105h36v5h-36Z"/>
+<path class="n l" d="M459 99v4m3-5v6m2-5v4"/>
+<path d="M435 74h66v22h-66Z"/>
+<path class="h m" d="M435 87h66v9h-66Z"/>
+<path class="r" d="M431 72h74v6h-74Z"/>
+<use xlink:href="#rivetbar" x="446" y="82"/>
+<path d="M457 86h23v5h-23Z"/>
+<path class="n m" d="M424 92l6 5m-9 3l9 2m71-1l8-6m-5 10l9-1"/>
+<use xlink:href="#crate" x="389" y="104"/>
+<use xlink:href="#nut" x="470" y="122"/>
+<use xlink:href="#nut" x="522" y="122"/>
+<!-- Mechanic with a spanner -->
+<path class="n b" d="M616 129c22 0 30-14 23-21q-6-4-7 1"/>
+<path class="i" d="M572 139q1-31 22-33 22 3 26 33Z"/>
+<path d="M590 111l-15 11-17-12q-8-1-9-7 0-5 9-3l1-5q5-1 5 9l9 6 8-7Z"/>
+<path class="h s" d="M559 110l14 3 11-9 2 6-10 11Z"/>
+<path d="M578 112l1 10 16 12 7-21Z"/>
+<path class="r" d="M574 108l6 9 13-2 8 9 4-10-7-8Z"/>
+<circle cx="582" cy="85" r="10"/>
+<path d="M598 111q-16 6-33-6l-3-4 8-4q8-14 24-13 19 1 16 20l-6 7"/>
+<path class="h s" d="M570 106l20 1 14-12 3 14q-13 8-37-3Z"/>
+<path class="r" d="M577 88q5-14 18-13t14 11l-31 5q-12-1-10-4Z"/>
+<path class="n m" d="M574 87l22-5m-11 2l3-6m5 3l3-4"/>
+<path d="M592 98c-7-12 13-23 20-11 7 12-4 19-10 19"/>
+<path class="e m" d="M596 95q-1-9 9-7 8 5 0 13-3-6-9-6Z"/>
+<ellipse cx="580" cy="97" rx="2.3" ry="3.3" class="i s"/><ellipse cx="563" cy="101" rx="3" ry="2.5" class="i s"/>
+<path class="m n" d="M577 93l4-1m-13 13q5 2 11-1m-10-3l-13-5m11 7l-15 1"/>
+<path d="M555 102l-11-17q-12 0-10-12l6 6 6-3-5-8q12 1 11 13l11 18Z"/>
+<path class="n m" d="M549 84l8 13M531 66l4 4m-10 3l5 1m21-14l-3 5"/>
+<path d="M555 110l-5-3q-3-7 5-9l4 1q3 5-2 7"/>
+<path class="n l" d="M551 103l5-2m-4 5l5-2"/>
+<path d="M605 114q7-4 9 7l-10 13h-19l-7-1q-10-1-6-6l3-3 9 1 11-1Z"/>
+<path class="h m" d="M609 114q13 5-5 20h-14v-10h7Z"/>
+<!-- Hoist and freight -->
+<path class="n b" d="M653 69v21m7-20v21"/>
+<path class="i" d="M644 68h25v6h-25Z"/>
+<circle cx="656" cy="82" r="8" class="r"/>
+<circle cx="656" cy="82" r="3"/>
+<path class="n b" d="M656 91q-1 6 3 5 5-2 1-6"/>
+<path class="n" d="M635 103l21-10 21 10"/>
+<use xlink:href="#crate" x="635" y="102"/>
+<use xlink:href="#nut" x="707" y="122"/>
+<path class="n m" d="M685 111l6 5m-2-10l5 6m31 4l6-6"/>
+<!-- Roller conveyor -->
+<use xlink:href="#foot" x="414" y="151"/><use xlink:href="#foot" x="556" y="151"/><use xlink:href="#foot" x="705" y="151"/>
+<rect x="379" y="134" width="362" height="21" rx="10" class="i"/>
+<use xlink:href="#rollers" x="391" y="144.5"/><use xlink:href="#rollers" x="475" y="144.5"/><use xlink:href="#rollers" x="559" y="144.5"/><use xlink:href="#rollers" x="643" y="144.5"/><use xlink:href="#roller" x="727" y="144.5"/>
+<path class="n k l" d="M391 136h339M389 153h338"/>
+<!-- Office clock -->
+<path class="n" d="M778 74l12-13v56m4-63v61m-1-72V31m-13 1h24"/>
+<circle cx="792" cy="54" r="18" class="i"/>
+<circle cx="792" cy="54" r="15.5"/>
+<path class="n m" d="M792 41v2m0 22v2m-13-13h2m22 0h2m-24-7l1 1m-1 13l1-1m20-12l1-1m-1 13l1 1"/>
+<path class="n b" d="M785 49l7 5 5-9"/><circle cx="792" cy="54" r="1.8" class="i s"/>
+<path class="n l" d="M817 52l7-3m-7 8l8 1m-61-9l5 2m-8 5h6"/>
+<!-- Overstuffed chair -->
+<path class="h" d="M896 145q24-33 10-65c-10-24 30-28 26-4l-11 71-7 1 8 16q3 4-8 2l-13-19Z"/>
+<path class="i" d="M900 144l12-58q4-17-8-19 26-8 16 18l-10 56Z"/>
+<path class="n k l" d="M917 80l-9 49m10-54l-13 58"/>
+<circle cx="923" cy="72" r="5" class="h"/>
+<path class="n b" d="M889 144c28 32 79 1 58-17-9-8-17 7-8 8"/>
+<path class="d" d="M872 140h41q9 2 4 9h-46Z"/>
+<!-- The manager -->
+<path class="i b" d="M841 134q0-32 23-35 33-4 40 26l-4 14-25 2Z"/>
+<path d="M859 101l-10 13 3 14 22 6 1-24Z"/>
+<path class="n k l" d="M889 108l-2 9m6-8l-4 12m7-8l-3 10m5-5l-2 7m5-2l-3 8m-25-21l7 8-7 10"/>
+<path class="r" d="M858 111l-12-5q-3 5-1 11l12-3 9 6q4-3 4-12Z"/>
+<circle cx="857" cy="113" r="2.5" class="i s"/>
+<circle cx="855" cy="74" r="13"/>
+<path class="e m" d="M847 75q-1-13 10-9l5 8Z"/>
+<path d="M874 104q-17 6-32 0-14-5-19-15l10-3q12-21 33-18 21 3 19 23l-4 10"/>
+<path class="h s" d="M832 98q27 4 48-14l2 16-15 6-19-1Z"/>
+<path d="M866 83c-1-17 22-25 30-11s-4 27-17 23"/>
+<path class="e m" d="M870 81q5-17 19-9 10 9-3 18c1-6-8-11-16-9Z"/>
+<path class="n m" d="M882 76q8 0 7 8m-44-8q5-4 8 0m-10 23q6 2 10-3m-23-6l-20-6m21 9l-21 2m23 1l-15 7"/>
+<ellipse cx="824" cy="89" rx="4" ry="3.4" class="i s"/>
+<ellipse cx="846" cy="86" rx="2.5" ry="3.5" class="i s"/>
+<circle cx="845" cy="86" r="8" class="n b"/>
+<path class="n m" d="M853 85l17-4m-16 6q6 23 16 13"/>
+<path class="i m" d="M844 93c-5 6-9 2-9 0q-4 7 8 4 12 5 13-4-5 5-12 0Z"/>
+<path class="i" d="M848 70l7-12 18 1 4 9 7 2-4 3Z"/>
+<path class="r s" d="M852 65l22 1 1 3-24-1Z"/>
+<path class="n k l" d="M857 60l-2 3m6-3l-2 3m5-3l-2 3"/>
+<!-- Desk and papers -->
+<path class="h" d="M779 136h108v23H779Z"/>
+<path class="i" d="M782 150h100v12H782z"/>
+<path d="M775 135h24v30h-24ZM863 135h24v31h-24Z"/>
+<path class="d" d="M782 136h6v30h-6ZM874 136h7v30h-7Z"/>
+<path d="M765 131h130v7H765Z"/>
+<path class="n m" d="M767 135h125m-87 7h52v11h-52Z"/>
+<path class="i" d="M826 146h10v2h-10Z"/>
+<path d="M802 130l10-9 39 3 6 6Z"/>
+<path class="n l" d="M812 127l19 1m-17-4l12 1m10 2h7"/>
+<path d="M874 114q11-6 12 6l-9 11-41-1q-10-1-5-6l7-3 24 1Z"/>
+<path class="i" d="M874 114q13-6 14 7l-11 10h-27v-11l16 1Z"/>
+<path class="n k l" d="M862 123l-4 5m9-5l-4 5m7-5l-4 5m8-5l-3 5"/>
+<path class="n m" d="M843 121v8m-9-3h4m-5 2h4"/>
+<path class="i m" d="M830 127l-20-26-3-1 1 4Z"/>
+<path d="M839 124q-3-8-11-7-8-1-7 6l7 3 5-3"/>
+<path class="n l" d="M823 121l5 1m-3-3l4 1"/>
+<!-- Ledgers -->
+<g id="books">
+ <path d="M752 156l35-2 1 11-34 2q-7-3-2-11Z"/>
+ <path class="r" d="M751 156l6-.5 1 11-7 .5q-5-5 0-11Z"/>
+ <path class="n l" d="M760 159l23-2m-23 4l24-2m-15 4l15-1"/>
+</g>
+<use xlink:href="#books" transform="translate(-15 64) rotate(-6 0 0)"/>
+<path d="M740 144l39-2 9 7-37 6Z"/>
+<path class="h" d="M743 135l39 3-2 8-39-4Z"/>
+<path d="M746 118l42 2-4 18-39-3Z"/>
+<path class="n m" d="M750 121l34 2m-34 1l36 2m-33 3l31 1m-37 1l30 2"/>
+<path d="M742 111l38-7 2 11-38 5Z"/>
+<path class="n l" d="M747 113l25-5m-24 8l29-5m-8 3l11-2"/>
+<use xlink:href="#books" transform="translate(175 -17) scale(.78 .9)"/>
+<path d="M760 97l29 1 4 11-29-2Z"/>
+<path class="r" d="M766 97l6-3 2 13-7-1Z"/>
+<path class="n l" d="M777 100l9 1m-10 2l13 1"/>
+<!-- Faint marks of the graver -->
+<path class="n l" d="M718 35h36m9 0h11m-39-4h17m76 4h62m-28-4h43m-13 11h34m-12 4h19M30 71h29m-9-5h15m118 113h30m202 0h43m402 1h29"/>
+</g>
+</svg>

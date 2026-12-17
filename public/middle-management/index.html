@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Alireza Afshan">
+<meta name="description" content="Six mice. Twelve shifts. A contract for 140 widgets. Play the factory, change the management and replay the same weather.">
+<link rel="canonical" href="https://alirezaafshan.com/middle-management/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Institute of Experimental Machine Science">
+<meta property="og:title" content="Middle Management · IEMS">
+<meta property="og:description" content="Six mice. Twelve shifts. A contract for 140 widgets. Play the factory, change the management and replay the same weather.">
+<meta property="og:url" content="https://alirezaafshan.com/middle-management/index.html">
+<meta property="og:image" content="https://alirezaafshan.com/middle-management/stage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four mice run the boiler, dynamo, conveyor and middle office in an illustrated widget factory.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alirezaafshan.com/middle-management/stage.png">
+<meta name="twitter:title" content="Middle Management · IEMS">
+<meta name="twitter:description" content="Six mice. Twelve shifts. A contract for 140 widgets. Play the factory, change the management and replay the same weather.">
+<meta name="referrer" content="no-referrer">
+<title>Middle Management · IEMS</title>
+<link rel="stylesheet" href="paper.css">
+<script defer src="mill.js"></script><script defer src="cast.js"></script><script defer src="stage.js"></script>
+</head>
+<body>
+<header>
+  <nav class="row"><span class="mark"><b>IEMS</b> // <a href="the-missing-factory.html">Field note</a></span>
+    <span class="links"><a href="archive.html">Publications</a> <a href="#players" data-open="actors">Cast &amp; results</a> <a href="#rules" data-open="rules">How to play</a></span>
+  </nav>
+  <div class="row title"><h1>Middle Management</h1><span class="folio">Tape <span id="seed">105</span> &nbsp; <a href="#new" data-open="new">New run</a></span></div>
+  <div class="row"><span>Ship <strong>140 widgets</strong> in twelve shifts. The dock has the final count.</span><span id="source"></span></div>
+</header>
+<main>
+<noscript>Playing the game requires JavaScript. All the publications are available without it.</noscript>
+<img id="works" src="works.svg" width="960" height="185" alt="Mice at work between the power house, the widget press and the management office.">
+<section class="meters" aria-label="Factory balances">
+<div><label for="shipped">Delivered</label><output id="shipped">0</output><span class="quota"> / 140</span><progress id="progress" aria-label="Delivery contract" max="140" value="0"></progress></div>
+<div><label for="crew">Mice</label><output id="crew">6</output></div>
+<div><label for="mills">Factories</label><output id="mills">1</output></div>
+<div><label for="charge">Power</label><output id="charge">5</output><span class="quota"> / 12</span></div>
+<div><label for="stock">Stock</label><output id="stock">0</output></div>
+</section>
+<div class="row action">
+  <span><button id="run" class="primary">Run shift 1</button> <button id="auto">Auto</button></span>
+  <span><button id="wrench" aria-pressed="false">Throw wrench</button> <button id="compare">Compare crews</button></span>
+</div>
+<div id="notice" role="status"></div>
+<section id="done" hidden></section>
+<section id="controls" class="cols">
+  <div>
+    <h2>Work order</h2>
+    <div id="jobs">
+     <label><input type="radio" name="job" value="ship" checked> Ship all <i>to the dock</i></label>
+     <label><input type="radio" name="job" value="hire"> Recruit a mouse <i>5 widgets</i></label>
+     <label><input type="radio" name="job" value="build"> Build a factory <i>9 widgets</i></label>
+     <label><input type="radio" name="job" value="hold"> Hold stock <i>ship nothing</i></label>
+    </div>
+    <p id="jobNote">Invest early to raise output. Unspent widgets ship.</p>
+  </div>
+  <div>
+    <h2>Middle office</h2>
+    <label class="role"><input type="checkbox" id="pip" checked> <b>Pip</b>, dispatch <i>balances power</i></label>
+    <label class="role"><input type="checkbox" id="kit" checked> <b>Kit</b>, inspection <i>repairs up to 4</i></label>
+    <div class="manual"><label for="generators">Dynamos</label> <input type="range" min="0" max="6" value="2" id="generators"> <output id="split" for="generators"></output></div>
+    <label id="alignLabel" hidden><input type="checkbox" id="align"> Align dies for 3 power</label>
+    <p id="cost">Each desk takes one mouse off the floor.</p>
+  </div>
+</section>
+<div id="minutesBox" hidden><label>Minutes <select id="minutes"><option value="off">No register</option><option value="ink">Paper register</option><option value="clerk">Full-time clerk</option><option value="call">On-call clerk</option></select></label> <span id="waiting"></span></div>
+<section id="forecast"></section>
+<section class="review">
+<div class="row"><h2>The Peanut Gallery</h2> <span id="scorecard"></span></div>
+<div id="stage" aria-live="polite"></div>
+<div id="chart"></div>
+<p class="side"><a href="#factory" data-open="weather">The missing factory</a> · Can a clerk earn a place on the floor? <a href="the-missing-factory.html">Read the experiment</a>.</p>
+<div class="row"><button id="undo">Undo shift</button><span class="links"><a href="#ledger" data-open="ledger">Receipts</a> <a href="#replay" data-open="replay">Replay tape</a> <a href="#cell" data-open="cell">Cell № 3</a></span></div>
+</section>
+<p id="warning" role="alert" hidden></p>
+</main>
+<footer><a href="https://alirezaafshan.com">Alireza Afshan</a> · <a href="the-missing-factory.html">Field note</a><br><div>INSTITUTE OF EXPERIMENTAL MACHINE SCIENCE</div>THERE WILL BE NO FURTHER COMMUNICATIONS.<a href="read-changelog.html" aria-label="Changelog">†</a></footer>
+<dialog id="dialog" aria-labelledby="heading">
+<div class="row dialoghead"><h2 id="heading"></h2><button id="close">Close</button></div>
+<div id="inner"></div>
+</dialog>
+<template id="how">
+<p>Run one shift at a time or let Auto ring the bell every two seconds. A good opening is to recruit, recruit again, then build. The order returns to shipping after each purchase. Try it with one desk empty.</p>
+<h3>What happens at the bell?</h3>
+<ol>
+<li>Each active Tender occupies one mouse. Every other mouse either generates the listed power or runs a press. Each press mouse stamps up to four blanks. A factory handles twelve per shift. Each blank costs one power. Store up to twelve unused power.</li>
+<li>Faults spoil a fraction of the blanks, rounded down. Kit rescues up to four. Alignment spends three power before pressing to lower faults by one in four. A wrench spoils four in four for one shift before repairs or alignment. Press it again to cancel.</li>
+<li>Pip picks the crew split that stamps the most units. Kit can share the fault reading, so together they can align and maximize good units instead. Ties favor stored power, then less waste. Turn off Pip to set the split and alignment yourself. A vacant desk returns its mouse to the floor. During a comparison, the default fallback for an absent Pip is two dynamo mice and no alignment. Recorded manual instructions replace that default.</li>
+<li>Add good widgets to stock. Pay for the order and ship the rest. New mice and factories start next bell. If you fall short, the stock stays put. On manual play the order waits. A queued script can supersede it. Hold keeps everything until you change orders.</li>
+</ol>
+<h3>Who remembers a failed purchase?</h3>
+<p>In a scripted replay, use Minutes to carry unpaid requests forward. Paper costs no labor. A full-time clerk uses one mouse every shift. An on-call clerk only leaves the line when a request carries over. Each bell can pay for one purchase, oldest first. Hold pauses purchases. Selecting No register clears the queue at the next bell.</p>
+<h3>What did management do?</h3>
+<p><b>Compare crews</b> reruns your recorded orders. Change the first bell of the experiment to start from an exact checkpoint. Leave the chairs occupied to separate a lost message from an extra pair of paws. Every branch gets the same weather and the same orders, even if a purchase fails.</p>
+<p>These mice follow visible arithmetic. Four guest directors supplied their orders once, before the show. No agents or paid calls run in your browser. Your tape and prediction book stay on this device. <a href="read-lido.html#fork">Read the method</a> or <a href="mill.js">inspect the machine</a>.</p>
+</template>
+</body></html>
