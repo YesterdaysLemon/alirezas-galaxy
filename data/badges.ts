@@ -1,3 +1,5 @@
+export const galleryPath = '/misc';
+
 export type Badge = {
   id: string;
   name: string;

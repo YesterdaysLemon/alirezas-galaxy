@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { galleryPath } from '@/data/badges';
 import type { GalaxyId } from '@/data/galaxies';
 import { MenuIcon } from './menu-icon';
 
@@ -65,7 +65,12 @@ export function GalaxyCanopy({
               <MenuIcon name="about" />
               <span className="menu-motion-label">about</span>
             </button>
-            <Link prefetch={false} className="spore-menu-item" href="/misc" title="Badges, writing and an introduction">
+            {/* Leave the interactive canvas before mounting the picker scene. */}
+            <a
+              className="spore-menu-item"
+              href={galleryPath}
+              title="Badges, writing and an introduction"
+            >
               <span className="menu-motion-light" aria-hidden="true" />
               <span className="menu-motion-ripple" aria-hidden="true" />
               <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -73,7 +78,7 @@ export function GalaxyCanopy({
                 <path d="m2 12 10 5 10-5M2 17l10 5 10-5" />
               </svg>
               <span className="menu-motion-label">misc</span>
-            </Link>
+            </a>
             <a
               className="spore-menu-item"
               href="https://github.com/YesterdaysLemon"

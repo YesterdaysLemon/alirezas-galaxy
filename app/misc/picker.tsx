@@ -66,13 +66,12 @@ function Hello() {
   );
 }
 
-function Inspector({ item, animated, origin, toggle }: {
-  item: Badge; animated: boolean; origin: string; toggle: () => void;
+function BadgeActions({ item, animated, origin }: {
+  item: Badge; animated: boolean; origin: string;
 }) {
   const [copied, setCopied] = useState('');
   const [manual, setManual] = useState('');
   const src = animated ? item.gif : item.png;
-  const scale = item.height === 88 ? 2 : item.width === 32 ? 4 : item.width === 88 ? 3 : 1;
 
   useEffect(() => {
     if (!copied) return;
@@ -92,11 +91,30 @@ function Inspector({ item, animated, origin, toggle }: {
   }
 
   return (
+    <>
+      <div className="mx-actions">
+        <button className="mx-primary" onClick={() => copy('HTML')}><Icon name="code" />{copied === 'HTML' ? 'Copied!' : 'Copy HTML'}</button>
+        <button onClick={() => copy('Link')}><Icon name="link" />{copied === 'Link' ? 'Copied!' : 'Copy link'}</button>
+        <a href={src} download={`alireza-${item.id}.${animated ? 'gif' : 'png'}`} title="Download badge" aria-label="Download badge"><Icon name="download" /></a>
+      </div>
+      <output className="sr-only">{copied && copied + ' copied'}</output>
+      {manual && <textarea aria-label="Select and copy" readOnly onFocus={(event) => event.target.select()} value={manual} />}
+    </>
+  );
+}
+
+function Inspector({ item, animated, origin, toggle }: {
+  item: Badge; animated: boolean; origin: string; toggle: () => void;
+}) {
+  const src = animated ? item.gif : item.png;
+  const scale = item.height === 88 ? 2 : item.width === 32 ? 4 : item.width === 88 ? 3 : 1;
+
+  return (
     <section className="mx-view" aria-label="Selected badge">
       <div className="mx-caption" aria-live="polite">
         <h2>{item.name}</h2><span>{item.width} × {item.height}</span>
       </div>
-      <div className="mx-hologram">
+      <div className="mx-hologram" key={src}>
         <span className="mx-beam" />
         <span className="mx-pad" />
         <a href={src} aria-label={`Open ${item.name} at actual size`}>
@@ -107,13 +125,7 @@ function Inspector({ item, animated, origin, toggle }: {
         <button aria-pressed={animated} onClick={() => { if (!animated) toggle(); }}>Animated GIF</button>
         <button aria-pressed={!animated} onClick={() => { if (animated) toggle(); }}>Still PNG</button>
       </fieldset>
-      <div className="mx-actions">
-        <button className="mx-primary" onClick={() => copy('HTML')}><Icon name="code" />{copied === 'HTML' ? 'Copied!' : 'Copy HTML'}</button>
-        <button onClick={() => copy('Link')}><Icon name="link" />{copied === 'Link' ? 'Copied!' : 'Copy link'}</button>
-        <a href={src} download={`alireza-${item.id}.${animated ? 'gif' : 'png'}`} title="Download badge" aria-label="Download badge"><Icon name="download" /></a>
-      </div>
-      <output className="sr-only">{copied && copied + ' copied'}</output>
-      {manual && <textarea aria-label="Select and copy" readOnly onFocus={(event) => event.target.select()} value={manual} />}
+      <BadgeActions key={src} item={item} animated={animated} origin={origin} />
     </section>
   );
 }
@@ -193,7 +205,7 @@ export function MiscPicker({ origin }: { origin: string }) {
                     </button>
                   ))}
                 </section>
-                <Inspector key={active.id + String(animated)} item={active} origin={origin} animated={animated} toggle={() => setAnimated(!animated)} />
+                <Inspector item={active} origin={origin} animated={animated} toggle={() => setAnimated(!animated)} />
               </> : <output className="mx-empty">No matching badges. <button onClick={() => setQuery('')}>Show all badges</button></output>}
             </div>
           ) : section === 'writing' ? <Writing /> : <Hello />}
