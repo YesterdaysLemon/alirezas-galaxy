@@ -81,7 +81,8 @@
     "angle": 4.28,
     "size": 0.78,
     "systemId": "patterns-and-life",
-    "orbitSlot": 3
+    "orbitSlot": 3,
+    "iconSrc": "https://fish.alirezaafshan.com/favicon.svg"
   },
   {
     "id": "bird-of-the-day",
