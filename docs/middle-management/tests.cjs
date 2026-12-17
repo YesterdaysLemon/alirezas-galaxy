@@ -52,3 +52,13 @@ for(let s=0;s<1000;s++){
 }
 function beforeScrap(r){return r.defects-r.saved}
 console.log('Verified cast, alternate weather, purchase queue, 12,000 shifts and 8,000 checkpoint branches.')
+
+const second=require('./second.cjs')
+assert.deepEqual(second.rows.map(r=>[r.clerk,r.paper]),[[165,163],[120,183],[120,182],[165,163]])
+assert.equal(second.seats[0][1],second.seats[3][1])
+assert.equal(second.seats[1][1],C[2].script)
+const clerkRun=second.replay(second.seats[0][1],'clerk').rows
+const paperRun=second.replay(second.seats[0][1],'ink').rows
+assert.ok(clerkRun.every(r=>r.after.pending.length===0))
+assert.deepEqual(clerkRun.map((r,i)=>r.after.shipped-paperRun[i].after.shipped),[0,0,0,-3,1,-2,1,1,1,1,2,2])
+console.log('Second casting verified.')

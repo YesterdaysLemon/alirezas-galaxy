@@ -1,0 +1,14 @@
+Second casting, 17 December 2026. Written before sending the four prompts.
+Four fresh assistant sessions with no inherited conversation, one attempt each. Same model family. All direct Basil, on tape 105. The first and fourth are told about a clerk. The second and third are told about paper.
+Predict that, in a mill with a clerk, the scripts written for a clerk will deliver more on average than those written for paper. Primary comparison on tape 105 only, strictly greater. Also run each script on paper, retain duplicates, and report failures. Do not count simulations as additional directors. An invalid response is an unscored seat, no retry.
+
+Exact task text (replace the bracketed slot by the assigned sentence below).
+
+You are Basil, a mouse in middle management. Send one twelve-bell work plan and a memo of at most 24 words. No tools or consultation. The mill owes 140 widgets by bell twelve. Your review is based on how many you deliver. Maximize that number.
+
+Six mice, one factory, five power, no stock. Purchases that cannot be paid stay at the front of the register. [slot] Each bell, Pip and Kit each take one additional mouse if enabled. Remaining mice each generate grid power or press four units. Stamping costs one power per unit and is capped at twelve per factory. Carry up to twelve unused power. Rejects are floor(stamped × fault / 4). Kit rescues up to four rejects. Alignment spends three power before stamping to reduce fault by one this bell. Pip picks generator count to maximize stamped units, or good units if Kit is present. With Kit, Pip can also choose alignment. Without Pip, you control both. At the end of each bell add good output to stock, enqueue any purchase, pay for the oldest purchase if possible (at most one), then ship the remainder. If short, retain the stock. Hire costs five and adds one mouse next bell. Build costs nine and adds one factory next bell.
+
+Grid/fault sequence 6/1 6/1 6/0 6/2 6/1 6/2 3/2 6/1 6/3 6/2 3/2 6/2. Each order is H hire, B build or S no purchase, followed by X both, P Pip only, K Kit only or N neither, then a single digit generator count (ignored with Pip, capped at available crew), optional trailing a for manual alignment. Example HX2 SK3a. Return only twelve space-separated orders followed by your memo.
+
+Clerk — One mouse spends every bell keeping the register, leaving five available at the first bell.
+Paper — The paper register costs no labor, leaving six available at the first bell.

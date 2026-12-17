@@ -1,7 +1,7 @@
 (function(){
   const root = document.documentElement
   const key = 'iems-reader-theme'
-  try { if(localStorage.getItem(key)==='light') root.dataset.theme='light' } catch {}
+  try { if(localStorage.getItem(key)==='dark') root.dataset.theme='dark' } catch {}
   const route = () => {
     const target = {'#/tr-01':'read-tr-01.html','#/es-02':'read-es-02.html','#/wp-03':'read-wp-03.html','#/art-04':'read-art-04.html','#/changelog':'read-changelog.html','#/glossary':'read-glossary.html'}[location.hash]
     if(target) location.replace(target)
@@ -11,8 +11,8 @@
   addEventListener('DOMContentLoaded',()=>{
     const button = document.getElementById('theme')
     const render = () => {
-      button.textContent = root.dataset.theme==='light' ? '◑ Dark' : '◐ Light'
-      button.setAttribute('aria-label',root.dataset.theme==='light' ? 'Use dark paper' : 'Use light paper')
+      button.textContent = root.dataset.theme==='light' ? 'Dark' : 'Light'
+      button.setAttribute('aria-label',root.dataset.theme==='light' ? 'Use dark theme' : 'Use light theme')
     }
     button.hidden=false
     button.onclick=()=>{

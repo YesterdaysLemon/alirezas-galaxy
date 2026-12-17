@@ -2,25 +2,41 @@
   {
     "date": "2026-12-17",
     "page": "the-missing-factory.html",
-    "title": "One production, four performances",
-    "change": "Published the twelve-shift game, the prediction, the scripts and the 4,100 result rows. The four original runs used tape 105. Tape 278 was chosen after replay."
-  },
-  {
-    "date": "2026-12-17",
-    "page": "read-tr-01.html",
-    "title": "Release 01, second reading",
-    "change": "Revised the three papers, made the proposed experiments explicit and distinguished the biological thought experiment from validated field guidance. Kept the disputed citations alongside links to the available evidence."
-  },
-  {
-    "date": "2026-12-17",
-    "page": "read-art-04.html",
-    "title": "A door and two clocks",
-    "change": "Added a text reading of the four-part plate. The original interactive instruments remain accessible from the corresponding papers."
+    "title": "The second casting",
+    "change": "Four fresh sessions played Basil on tape 105. The eight replays have their own record. The original data file remains unchanged.",
+    "anchor": "second"
   },
   {
     "date": "2026-12-17",
     "page": "read-lido.html",
-    "title": "The working shelf",
-    "change": "Collected three companion manuscripts, repaired cross-references and linked sources. Added a concrete test or objection to each piece. Some figures remain proposals."
+    "title": "Two managers",
+    "change": "Added the four rosters, the interruption and the replay code. The performance review in POSIWID now covers all 256 additional tapes.",
+    "anchor": "fork"
+  },
+  {
+    "date": "2026-12-17",
+    "page": "read-essay.html",
+    "title": "The civil service examination",
+    "change": "Replaced the proposed figures with a worked example, four problems and an answer key.",
+    "anchor": "visuals"
+  },
+  {
+    "date": "2026-12-17",
+    "page": "read-tr-01.html",
+    "title": "A train, a committee and two clicks",
+    "change": "Added a refusal test to Coherent Play, an extra bell to the committee experiment and a common cause to the acoustic example."
+  },
+  {
+    "date": "2026-12-17",
+    "page": "read-art-04.html",
+    "title": "The shared clock",
+    "change": "Added an example of an exit request arriving too late. The original plate remains available.",
+    "anchor": "clock"
+  },
+  {
+    "date": "2026-12-17",
+    "page": "the-missing-factory.html",
+    "title": "The first casting",
+    "change": "Four assistant sessions wrote twelve orders each. We published the orders, predictions, game and 4,100 results, including replays. We selected tape 278 after seeing the outcomes."
   }
 ]

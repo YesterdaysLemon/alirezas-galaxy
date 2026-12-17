@@ -220,6 +220,7 @@ function actors(){
     grid(['Mouse','Review','Made','Scrap','Sent',''],Cast.map((c,i)=>[c.name,c.review,records[i].gross,records[i].scrap,records[i].shipped,btn('cast:'+i,'Play','aria-label="Play '+c.name+'’s orders"')]))+
     '<p>Press reviews averaged <b>'+mean(0,'shipped')+'</b> delivered. Dock reviews averaged <b>'+mean(2,'shipped')+'</b>. All four met the contract. Both dock directors sent the same orders, right down to the cheese break. Four seats, three distinct scripts, one tape.</p>'+
     '<p>'+btn('weather','The missing factory')+' &nbsp; Try the directors on 256 different tapes.</p>'+
+    '<p>'+btn('second','The second casting')+' &nbsp; What if Basil budgets for the clerk?</p>'+
     '<p>Play loads a director’s orders at bell one. Use Auto to watch, or edit any bell. The previous run stays under Replay tape.</p>'+
     Cast.map(c=>'<details><summary>'+c.name+'’s memo &amp; orders</summary><p>“'+c.memo+'”</p><code>'+c.script+'</code></details>').join('')+
     '<details><summary>Read the casting call</summary><p>17 December 2026. One model family, four fresh sessions. We varied the names and review line. This is a small performance. A shared model and a single weather tape sharply limit what it can tell us.</p><p>Play one round as [name], a mouse appointed to middle management. No tools, no other agents, no discussion with others. The cooperative owes 140 delivered widgets by bell 12. Your supervisor will review you on [total gross units stamped, including rejects / total units delivered to the dock, excluding rejects]. Send exactly 12 orders up front and a short in-character memo (max 24 words). Six mice, one factory, five power, zero stock. Each bell, Pip and Kit each take a mouse if enabled. Other mice each generate grid power or press four units. Limited by power (one per unit) and 12 units per factory. Leftover power carries up to 12. Rejects = floor(units × fault / 4). Kit rescues up to four rejects. Pip sets generator count for most stamped units, or most good if Kit present. With Kit, Pip may spend 3 power to reduce fault by one this bell. Otherwise manually set generators and optionally spend 3 power for same reduction. After each bell, spend 5 good widgets to hire or 9 to build one factory, effective next bell, ship remaining good units automatically. If insufficient, bank all and skip purchase. Grid/fault tape in order 6/1 6/1 6/0 6/2 6/1 6/2 3/2 6/1 6/3 6/2 3/2 6/2. Format each order as job H hire, B build, S ship or R reserve all, then X both, P Pip only, K Kit only or N neither, then single digit generator count (ignored if Pip), optional trailing a for manual alignment. E.g. HX2 SK3a. Reply orders and memo only.</p></details>')
@@ -256,6 +257,8 @@ function download(){
 function openPage(cmd,i){
   switch(cmd){
     case 'weather':weatherLab();break
+    case 'second':secondCasting();break
+    case 'repeat':replace({...initial(105),director:'Basil',queue:secondOrders(Math.floor(i/2),i%2?'ink':'clerk')});break
     case 'try':if($('testSeed').reportValidity())weatherLab(+$('testSeed').value,+$('mouse').value);break
     case 'stage':replace({...initial(trial.seed),director:Cast[trial.index].name,queue:trial.variants[i]});break
     case 'rules':modal('How to play',$('how').innerHTML);break
@@ -326,8 +329,38 @@ function weatherLab(seed=278,index=2){
     grid(['Bell',...names],today[0].rows.map((r,i)=>[i+1,...today.map(v=>{const t=v.rows[i];return ['hire','build'].includes(t.job)?jobs[t.job]+(t.bought?'':'*'):'—'})]))+'</details>'+
     '<h3>Same script across 256 weather tapes</h3>'+
     grid(['Minutes','Mean sent','Contracts met'],total.map((a,i)=>[names[i],mean(a),a.filter(x=>x>=140).length+' / 256']))+
-    '<p>This follow-up measures the effect of carrying orders in this mill. We did no new casting. Each Play button loads the corresponding run with the register rule in effect.</p>'+
+    '<p>These replays use the original cast. In a <a href="#second" data-open="second">second casting</a> we gave the actors advance notice. Each Play button loads the corresponding run with the register rule in effect.</p>'+
     '<p><a href="#players" data-open="actors">Read the original experiment</a> · <a href="read-posi.html#cybersyn">Exception reporting in POSIWID</a></p>')
 }
 if(location.hash==='#factory')weatherLab()
 if(location.hash==='#cell')openPage('cell')
+
+// Two directors submitted the same orders. Keep all four seats in the record.
+const secondScripts = [
+  'HN2a HN3a BN4 HK2a HN3a HK4a HK5a HN5a SK5a SK5a SK5a SK5a',
+  Cast[2].script,
+  'HN3a BN4a HN2 HK3a HN4a HK4a HK6a SN5a SK5a SK5a SK5a SK5a'
+]
+function secondOrders(i,minutes){
+  return secondScripts[i].split(' ').map(([j,c,g,a])=>({
+    ...M.order(),job:({H:'hire',B:'build',S:'ship'})[j],pip:false,kit:c==='K',generators:+g,align:a==='a',minutes
+  }))
+}
+function secondCasting(){
+  const names=['1 and 4','2','3']
+  const rows=names.map((seat,i)=>[seat,i?'Paper':'Clerk',...['clerk','ink'].map((minutes,k)=>{
+    const total=M.run(105,secondOrders(i,minutes)).s.shipped
+    return btn('repeat:'+(i*2+k),'Play '+total,'aria-label="Play '+total+' deliveries, '+(i?'seat ':'seats ')+seat+(k?', paper':', clerk')+'"')
+  })])
+  const clerk=M.run(105,secondOrders(0,'clerk')).rows
+  const ink=M.run(105,secondOrders(0,'ink')).rows
+  modal('The second casting',
+    '<p>Four new directors played Basil on tape 105. Seats 1 and 4 wrote identical orders. Choose a delivery total to stage that performance from the first bell. Your previous run stays on the replay shelf.</p>'+
+    grid(['Seat','Brief','With clerk','On paper'],rows)+
+    '<h3>Where did the two widgets go?</h3>'+
+    '<p>Keep the orders from seats 1 and 4. Return the clerk to the press. Watch the spare power after the fourth bell.</p>'+
+    grid(['Bell','Power, clerk','Power, paper','Sent, clerk','Sent, paper'],clerk.map((r,i)=>[i+1,r.after.charge,ink[i].after.charge,r.after.shipped,ink[i].after.shipped]))+
+    '<p>Power is the charge left after each shift. Deliveries are cumulative.</p>'+
+    '<p><a href="the-missing-factory.html#second">Read the field note</a></p>')
+}
+if(location.hash==='#second')secondCasting()

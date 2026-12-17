@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="724 50 238 128"><title>The clerk</title><style>
+#works{fill:#fffef9;stroke:#24221e;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.n{fill:none}.i{fill:#24221e}.p{fill:#fffef9}.r{fill:#dc3a22}.s{stroke:none}.l{stroke-width:.85}.m{stroke-width:1.25}.b{stroke-width:2.3}.k{stroke:#fffef9}.v{stroke:#dc3a22}
+.h{fill:url(#hatch)}.d{fill:url(#shade)}.e{fill:url(#etch)}
+</style><defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+  <path d="M-1 5L5-1M2 6L6 2M-2 2L2-2" stroke="#24221e" stroke-width=".85" stroke-linecap="butt"/>
+ </pattern>
+ <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse">
+  <path d="M-1 7L3-1M1 8L6-2M4 7L8-1" stroke="#24221e" stroke-width="1.15" stroke-linecap="butt"/>
+ </pattern>
+ <pattern id="etch" width="3" height="3" patternUnits="userSpaceOnUse">
+  <path d="M-1-.8l5 5M2-.8l2 2M-1 2.2l2 2" stroke="#24221e" stroke-width=".74" stroke-linecap="butt"/>
+ </pattern>
+ </defs><g id="works">
+<path class="h" d="M896 145q24-33 10-65c-10-24 30-28 26-4l-11 71-7 1 8 16q3 4-8 2l-13-19Z"/>
+<path class="i" d="M900 144l12-58q4-17-8-19 26-8 16 18l-10 56Z"/>
+<path class="n k l" d="M917 80l-9 49m10-54l-13 58"/>
+<circle cx="923" cy="72" r="5" class="h"/>
+<path class="n b" d="M889 144c28 32 79 1 58-17-9-8-17 7-8 8"/>
+<path class="d" d="M872 140h41q9 2 4 9h-46Z"/>
+<!-- The manager -->
+<path class="i b" d="M841 134q0-32 23-35 33-4 40 26l-4 14-25 2Z"/>
+<path d="M859 101l-10 13 3 14 22 6 1-24Z"/>
+<path class="n k l" d="M889 108l-2 9m6-8l-4 12m7-8l-3 10m5-5l-2 7m5-2l-3 8m-25-21l7 8-7 10"/>
+<path class="r" d="M858 111l-12-5q-3 5-1 11l12-3 9 6q4-3 4-12Z"/>
+<circle cx="857" cy="113" r="2.5" class="i s"/>
+<circle cx="855" cy="74" r="13"/>
+<path class="e m" d="M847 75q-1-13 10-9l5 8Z"/>
+<path d="M874 104q-17 6-32 0-14-5-19-15l10-3q12-21 33-18 21 3 19 23l-4 10"/>
+<path class="h s" d="M832 98q27 4 48-14l2 16-15 6-19-1Z"/>
+<path d="M866 83c-1-17 22-25 30-11s-4 27-17 23"/>
+<path class="e m" d="M870 81q5-17 19-9 10 9-3 18c1-6-8-11-16-9Z"/>
+<path class="n m" d="M882 76q8 0 7 8m-44-8q5-4 8 0m-10 23q6 2 10-3m-23-6l-20-6m21 9l-21 2m23 1l-15 7"/>
+<ellipse cx="824" cy="89" rx="4" ry="3.4" class="i s"/>
+<ellipse cx="846" cy="86" rx="2.5" ry="3.5" class="i s"/>
+<circle cx="845" cy="86" r="8" class="n b"/>
+<path class="n m" d="M853 85l17-4m-16 6q6 23 16 13"/>
+<path class="i m" d="M844 93c-5 6-9 2-9 0q-4 7 8 4 12 5 13-4-5 5-12 0Z"/>
+<path class="i" d="M848 70l7-12 18 1 4 9 7 2-4 3Z"/>
+<path class="r s" d="M852 65l22 1 1 3-24-1Z"/>
+<path class="n k l" d="M857 60l-2 3m6-3l-2 3m5-3l-2 3"/>
+<!-- Desk and papers -->
+<path class="h" d="M779 136h108v23H779Z"/>
+<path class="i" d="M782 150h100v12H782z"/>
+<path d="M775 135h24v30h-24ZM863 135h24v31h-24Z"/>
+<path class="d" d="M782 136h6v30h-6ZM874 136h7v30h-7Z"/>
+<path d="M765 131h130v7H765Z"/>
+<path class="n m" d="M767 135h125m-87 7h52v11h-52Z"/>
+<path class="i" d="M826 146h10v2h-10Z"/>
+<path d="M802 130l10-9 39 3 6 6Z"/>
+<path class="n l" d="M812 127l19 1m-17-4l12 1m10 2h7"/>
+<path d="M874 114q11-6 12 6l-9 11-41-1q-10-1-5-6l7-3 24 1Z"/>
+<path class="i" d="M874 114q13-6 14 7l-11 10h-27v-11l16 1Z"/>
+<path class="n k l" d="M862 123l-4 5m9-5l-4 5m7-5l-4 5m8-5l-3 5"/>
+<path class="n m" d="M843 121v8m-9-3h4m-5 2h4"/>
+<path class="i m" d="M830 127l-20-26-3-1 1 4Z"/>
+<path d="M839 124q-3-8-11-7-8-1-7 6l7 3 5-3"/>
+<path class="n l" d="M823 121l5 1m-3-3l4 1"/>
+<!-- Ledgers -->
+<g id="books">
+ <path d="M752 156l35-2 1 11-34 2q-7-3-2-11Z"/>
+ <path class="r" d="M751 156l6-.5 1 11-7 .5q-5-5 0-11Z"/>
+ <path class="n l" d="M760 159l23-2m-23 4l24-2m-15 4l15-1"/>
+</g>
+<use xlink:href="#books" transform="translate(-15 64) rotate(-6 0 0)"/>
+<path d="M740 144l39-2 9 7-37 6Z"/>
+<path class="h" d="M743 135l39 3-2 8-39-4Z"/>
+<path d="M746 118l42 2-4 18-39-3Z"/>
+<path class="n m" d="M750 121l34 2m-34 1l36 2m-33 3l31 1m-37 1l30 2"/>
+<path d="M742 111l38-7 2 11-38 5Z"/>
+<path class="n l" d="M747 113l25-5m-24 8l29-5m-8 3l11-2"/>
+<use xlink:href="#books" transform="translate(175 -17) scale(.78 .9)"/>
+<path d="M760 97l29 1 4 11-29-2Z"/>
+<path class="r" d="M766 97l6-3 2 13-7-1Z"/>
+<path class="n l" d="M777 100l9 1m-10 2l13 1"/>
+<path class="n m" d="M734 168h194m-191 3h34m98 0h44"/></g></svg>
