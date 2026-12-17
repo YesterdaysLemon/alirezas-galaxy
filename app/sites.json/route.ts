@@ -7,7 +7,7 @@ export function GET() {
       name: siteIdentity.name,
       owner: siteIdentity.owner,
       canonicalUrl: siteIdentity.origin,
-      button88x31: `${siteIdentity.origin}/button-88x31.gif`,
+      button88x31: `${siteIdentity.origin}/88x31.gif`,
       worlds: serializeWorlds(),
       webring,
     },

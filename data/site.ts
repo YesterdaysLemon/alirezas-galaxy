@@ -94,7 +94,7 @@ export function renderLlmsText() {
           '',
           '## Web ring',
           '',
-          `Friends, collaborations, and interesting sites beyond the home galaxy. These are not solely authored by Alireza. Indie-web 88×31 badge: [${siteIdentity.origin}/button-88x31.gif](${siteIdentity.origin}/button-88x31.gif).`,
+          `Friends, collaborations, and interesting sites beyond the home galaxy. These are not solely authored by Alireza. Indie-web 88×31 badge: [${siteIdentity.origin}/88x31.gif](${siteIdentity.origin}/88x31.gif).`,
           '',
           ...webring.map(renderLink),
         ]
@@ -125,6 +125,13 @@ export function buildStructuredData() {
         name: siteIdentity.name,
         url: siteIdentity.origin,
         description: siteIdentity.description,
+        image: {
+          '@type': 'ImageObject',
+          url: `${siteIdentity.origin}/88x31.gif`,
+          width: 88,
+          height: 31,
+          encodingFormat: 'image/gif',
+        },
         author: { '@id': `${siteIdentity.origin}/#person` },
         hasPart: [
           { '@id': `${siteIdentity.origin}/#worlds` },

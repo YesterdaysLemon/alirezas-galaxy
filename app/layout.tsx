@@ -64,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <meta name="button" content={`${siteIdentity.origin}/88x31.gif`} />
         <link rel="describedby" href="/llms.txt" />
         <script
           type="application/ld+json"
