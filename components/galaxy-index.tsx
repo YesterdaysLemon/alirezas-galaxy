@@ -90,12 +90,14 @@ function returnToGalaxy(solar: SolarSystemScene | null) {
 
 export function GalaxyIndex({
   embedded = false,
+  scenery = false,
   groxEncounter = false,
   groxLeaving = false,
   onGroxArrival,
   onGroxReturn,
 }: {
   embedded?: boolean;
+  scenery?: boolean;
   groxEncounter?: boolean;
   groxLeaving?: boolean;
   onGroxArrival?: () => void;
@@ -351,7 +353,7 @@ export function GalaxyIndex({
         alpha: false,
         depth: true,
         stencil: false,
-        powerPreference: embedded ? 'low-power' : 'high-performance',
+        powerPreference: embedded || scenery ? 'low-power' : 'high-performance',
       });
     } catch {
       fallbackFrame = requestAnimationFrame(() => setGraphicsUnavailable(true));
@@ -378,7 +380,7 @@ export function GalaxyIndex({
     const cores = navigator.hardwareConcurrency ?? 4;
     const starCount = isCompact || cores <= 4 ? 8800 : 17600;
     const backdropCount = isCompact ? 3000 : 7200;
-    const maxPixelRatio = embedded ? 1 : isCompact || cores <= 4 ? 1.1 : 1.45;
+    const maxPixelRatio = embedded || scenery ? 1 : isCompact || cores <= 4 ? 1.1 : 1.45;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x020308);
@@ -757,6 +759,7 @@ export function GalaxyIndex({
     };
 
     const onHistory = () => {
+      if (scenery) return;
       const route = parseSystemRoute(window.location.hash);
       if (route) {
         enterSolarRef.current(route.system.id, route.planetIndex, false);
@@ -1103,7 +1106,7 @@ export function GalaxyIndex({
       camera.updateProjectionMatrix();
       solar.resize();
       distantParallax.resize(width, height, defaultCameraDistance, rightInset);
-      if (groxEncounter && groxArrived && !animationFrame)
+      if ((scenery || (groxEncounter && groxArrived)) && !animationFrame)
         animationFrame = requestAnimationFrame(animate);
     });
     resizeObserver.observe(stage);
@@ -1740,7 +1743,8 @@ export function GalaxyIndex({
       renderer.render(scene, camera);
       // Once parked at the Grox star, only the small portrait video needs to
       // animate. Resize/visibility observers can request a fresh background.
-      if (!groxActive || !groxArrived || groxRetreating)
+      // The picker needs one clean exposure of the galaxy per viewport size.
+      if (!scenery && (!groxActive || !groxArrived || groxRetreating))
         animationFrame = requestAnimationFrame(animate);
     }
 
@@ -1786,7 +1790,7 @@ export function GalaxyIndex({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [groxEncounter, embedded]);
+  }, [groxEncounter, embedded, scenery]);
 
   useEffect(() => {
     if (groxLeaving && !groxLeaveRef.current()) {
@@ -1795,6 +1799,14 @@ export function GalaxyIndex({
       groxReturnRef.current?.();
     }
   }, [groxLeaving]);
+
+  if (scenery) {
+    return (
+      <div className="spore-shell relative" aria-hidden="true" inert>
+        <div ref={stageRef} className="absolute inset-0" data-galaxy-stage />
+      </div>
+    );
+  }
 
   if (groxEncounter && !groxReturned)
     return (

@@ -83,6 +83,7 @@ export function renderLlmsText() {
     '## Primary',
     '',
     `- [Galaxy](${siteIdentity.origin}/): Interactive visual index`,
+    `- [Miscellaneous](${siteIdentity.origin}/misc): Web badges, writing and a hello`,
     `- [GitHub](${siteIdentity.github}): Public software and research repositories`,
     `- [Email](mailto:${siteIdentity.email}): Contact Alireza Afshan`,
     '',

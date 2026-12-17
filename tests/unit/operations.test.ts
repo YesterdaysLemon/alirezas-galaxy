@@ -16,6 +16,11 @@ describe('operational surfaces', () => {
         changeFrequency: 'monthly',
         priority: 1,
       },
+      {
+        url: `${siteIdentity.origin}/misc`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      },
     ]);
     expect(robots()).toMatchObject({
       rules: { userAgent: '*', allow: '/' },

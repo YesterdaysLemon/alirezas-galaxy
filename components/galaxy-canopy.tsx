@@ -64,6 +64,15 @@ export function GalaxyCanopy({
               <MenuIcon name="about" />
               <span className="menu-motion-label">about</span>
             </button>
+            <a className="spore-menu-item" href="/misc" title="Badges, writing and an introduction">
+              <span className="menu-motion-light" aria-hidden="true" />
+              <span className="menu-motion-ripple" aria-hidden="true" />
+              <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 7 12 2l10 5-10 5Z" fill="currentColor" fillOpacity=".35" />
+                <path d="m2 12 10 5 10-5M2 17l10 5 10-5" />
+              </svg>
+              <span className="menu-motion-label">misc</span>
+            </a>
             <a
               className="spore-menu-item"
               href="https://github.com/YesterdaysLemon"
