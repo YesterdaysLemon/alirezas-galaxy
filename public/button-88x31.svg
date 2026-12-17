@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <rect width="88" height="31" fill="#06101f"/>
+  <rect x="0.5" y="0.5" width="87" height="30" fill="none" stroke="#3c7fb1"/>
+  <rect x="1.5" y="1.5" width="85" height="28" fill="none" stroke="#102744"/>
+  <g shape-rendering="geometricPrecision" transform="translate(16,15.5) scale(1,0.64)">
+    <circle r="11" fill="#173a66" opacity="0.45"/>
+    <g stroke="#7be0ff" stroke-width="1.3" fill="none" opacity="0.88" stroke-linecap="round">
+      <path d="M0,0 C3,-1 6,-5 4,-10"/>
+      <path d="M0,0 C3,-1 6,-5 4,-10" transform="rotate(72)"/>
+      <path d="M0,0 C3,-1 6,-5 4,-10" transform="rotate(144)"/>
+      <path d="M0,0 C3,-1 6,-5 4,-10" transform="rotate(216)"/>
+      <path d="M0,0 C3,-1 6,-5 4,-10" transform="rotate(288)"/>
+    </g>
+    <circle r="3.4" fill="#ffe6a3"/>
+    <circle r="1.7" fill="#ffffff"/>
+  </g>
+  <text x="31" y="13" fill="#9aeaff" font-family="monospace" font-size="8" font-weight="bold" letter-spacing="0.4">ALIREZA&apos;S</text>
+  <text x="31" y="23" fill="#ffe6a3" font-family="monospace" font-size="8" font-weight="bold" letter-spacing="1.1">GALAXY</text>
+</svg>

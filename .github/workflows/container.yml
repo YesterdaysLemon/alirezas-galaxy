@@ -18,6 +18,7 @@ concurrency:
 
 env:
   IMAGE_NAME: ghcr.io/yesterdayslemon/alirezas-galaxy
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
 jobs:
   validate:

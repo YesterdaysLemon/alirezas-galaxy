@@ -124,9 +124,7 @@
     "failedSince": null,
     "systemId": "worlds-and-games",
     "orbitSlot": 0,
-    "formerAddresses": [
-      "curiosity-and-play/8"
-    ]
+    "formerAddresses": ["curiosity-and-play/8"]
   },
   "openwater": {
     "url": "https://openwater.alirezaafshan.com",
@@ -134,9 +132,7 @@
     "failedSince": null,
     "systemId": "worlds-and-games",
     "orbitSlot": 1,
-    "formerAddresses": [
-      "curiosity-and-play/9"
-    ]
+    "formerAddresses": ["curiosity-and-play/9"]
   },
   "between-worlds": {
     "url": "https://between-worlds.alirezaafshan.com",
@@ -144,9 +140,7 @@
     "failedSince": null,
     "systemId": "places-and-maps",
     "orbitSlot": 0,
-    "formerAddresses": [
-      "curiosity-and-play/10"
-    ]
+    "formerAddresses": ["curiosity-and-play/10"]
   },
   "cube": {
     "url": "https://cube.alirezaafshan.com",
@@ -217,9 +211,7 @@
     "failedSince": null,
     "systemId": "machines-and-minds",
     "orbitSlot": 0,
-    "formerAddresses": [
-      "curiosity-and-play/11"
-    ],
+    "formerAddresses": ["curiosity-and-play/11"],
     "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,frontier,room"
   },
   "talking-cure": {
@@ -235,10 +227,7 @@
     "failedSince": null,
     "systemId": "images-and-motion",
     "orbitSlot": 1,
-    "formerAddresses": [
-      "curiosity-and-play/12",
-      "frontier/0"
-    ],
+    "formerAddresses": ["curiosity-and-play/12", "frontier/0"],
     "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier"
   },
   "zombies": {
@@ -247,9 +236,7 @@
     "failedSince": null,
     "systemId": "worlds-and-games",
     "orbitSlot": 2,
-    "formerAddresses": [
-      "curiosity-and-play/13"
-    ],
+    "formerAddresses": ["curiosity-and-play/13"],
     "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,frontier,room"
   },
   "drabzin": {
@@ -270,9 +257,10 @@
     "url": "https://share.alirezaafshan.com",
     "everHealthy": true,
     "failedSince": null,
-    "systemId": "frontier",
-    "orbitSlot": 1,
-    "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier"
+    "systemId": "images-and-motion",
+    "orbitSlot": 3,
+    "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier",
+    "formerAddresses": ["frontier/1"]
   },
   "recursa": {
     "url": "https://recursa.alirezaafshan.com",
@@ -314,8 +302,9 @@
     "url": "https://zero.alirezaafshan.com",
     "everHealthy": true,
     "failedSince": null,
-    "systemId": "frontier",
-    "orbitSlot": 5,
-    "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier"
+    "systemId": "machines-and-minds",
+    "orbitSlot": 1,
+    "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier",
+    "formerAddresses": ["frontier/5"]
   }
 }

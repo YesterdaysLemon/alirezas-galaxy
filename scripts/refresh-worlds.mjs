@@ -217,6 +217,7 @@ export function reconcile(
       ...(rehomeSignature ? { rehomeSignature } : {}),
     };
     const { showPending, ...world } = project;
+    if (!world.iconSrc && old?.iconSrc) world.iconSrc = old.iconSrc;
     if (healthy)
       worlds.push({
         ...world,
@@ -261,6 +262,83 @@ export async function probe(url, request = fetch) {
     return false;
   } catch {
     return false;
+  }
+}
+
+export async function discoverIcon(url, request = fetch) {
+  if (!publicUrl(url) || hasOwnedRedirect(new URL(url).origin)) return null;
+  try {
+    const signal = AbortSignal.timeout(10000);
+    const page = await request(new URL(url).href, {
+      redirect: 'manual',
+      signal,
+      headers: { 'User-Agent': 'Galaxy-public-world-discovery/1.0' },
+    });
+    if (!page.ok) {
+      await page.body?.cancel();
+      return null;
+    }
+    const html = (await page.text()).slice(0, 65536);
+    const origin = new URL(url).origin;
+    const links = [...html.matchAll(/<link\b[^>]*>/gi)]
+      .map(([tag]) =>
+        Object.fromEntries(
+          [
+            ...tag.matchAll(
+              /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g,
+            ),
+          ].map(([, key, a, b, c]) => [key.toLowerCase(), a ?? b ?? c]),
+        ),
+      )
+      .filter(
+        ({ rel, href }) =>
+          href &&
+          /(?:^|\s)(?:icon|shortcut|apple-touch-icon)(?:\s|$)/i.test(rel ?? ''),
+      );
+    for (const { href } of links) {
+      if (href.startsWith('data:image/svg+xml,')) {
+        const decoded = decodeURIComponent(
+          href.slice('data:image/svg+xml,'.length),
+        );
+        if (
+          decoded.length > 0 &&
+          decoded.length <= 16384 &&
+          !/<script\b|on[a-z]+\s*=|javascript:|<image\b/i.test(decoded)
+        )
+          return href;
+        continue;
+      }
+      const candidate = new URL(href, origin);
+      if (
+        candidate.origin !== origin ||
+        candidate.username ||
+        candidate.password ||
+        candidate.hash
+      )
+        continue;
+      candidate.search = '';
+      const iconResp = await request(candidate.href, {
+        redirect: 'manual',
+        signal,
+        headers: { 'User-Agent': 'Galaxy-public-world-discovery/1.0' },
+      });
+      const type = (iconResp.headers.get('content-type') ?? '').toLowerCase();
+      if (!iconResp.ok || !type.startsWith('image/')) {
+        await iconResp.body?.cancel();
+        continue;
+      }
+      const bytes = new Uint8Array(await iconResp.arrayBuffer());
+      if (!bytes.byteLength || bytes.byteLength > 65536) continue;
+      if (type.includes('svg')) {
+        const svgText = new TextDecoder().decode(bytes);
+        if (/<script\b|on[a-z]+\s*=|javascript:|<image\b/i.test(svgText))
+          continue;
+      }
+      return candidate.href;
+    }
+    return null;
+  } catch {
+    return null;
   }
 }
 
@@ -438,10 +516,15 @@ export async function refresh() {
   const projects = candidates(registry, topology);
   const health = {};
   // Four bounded requests at a time; no browser-time network discovery.
+  const previousById = new Map(previous.map((p) => [p.id, p]));
   for (let start = 0; start < projects.length; start += 4) {
     await Promise.all(
       projects.slice(start, start + 4).map(async (p) => {
         health[p.id] = await probe(p.url);
+        if (health[p.id] && !p.iconSrc && !previousById.get(p.id)?.iconSrc) {
+          const iconSrc = await discoverIcon(p.url);
+          if (iconSrc) p.iconSrc = iconSrc;
+        }
       }),
     );
   }

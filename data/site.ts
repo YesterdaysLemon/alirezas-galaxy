@@ -5,8 +5,7 @@ export const siteIdentity = {
   name: "Alireza's Galaxy",
   owner: 'Alireza Afshan',
   origin: 'https://alirezaafshan.com',
-  description:
-    'Everything I build becomes a planet. Pick a star and dive in.',
+  description: 'Everything I build becomes a planet. Pick a star and dive in.',
   email: 'mail@alirezaafshan.com',
   github: 'https://github.com/YesterdaysLemon',
 } as const;
@@ -95,7 +94,7 @@ export function renderLlmsText() {
           '',
           '## Web ring',
           '',
-          'Friends, collaborations, and interesting sites beyond the home galaxy. These are not solely authored by Alireza.',
+          `Friends, collaborations, and interesting sites beyond the home galaxy. These are not solely authored by Alireza. Indie-web 88×31 badge: [${siteIdentity.origin}/button-88x31.gif](${siteIdentity.origin}/button-88x31.gif).`,
           '',
           ...webring.map(renderLink),
         ]

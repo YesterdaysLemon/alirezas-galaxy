@@ -204,6 +204,17 @@ test('browser Back and direct links navigate the galaxies', async ({
   await page.keyboard.press('Escape');
   await expect(shell).toHaveAttribute('data-galaxy', 'home');
   await expect(shell).toHaveAttribute('data-travelling', 'false');
+
+  // Direct neighbor deep-link flies straight to that star and opens its comms panel.
+  await page.goto('/#webring/a11ce');
+  await expect(shell).toHaveAttribute('data-galaxy', 'webring');
+  await expect(shell).toHaveAttribute('data-travelling', 'false');
+  await expect(
+    page.getByRole('region', { name: 'Selected world: a11ce' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Launch a11ce' }),
+  ).toHaveAttribute('href', 'https://a11ce.com/');
 });
 
 test('pinch zoom does not accidentally select a world or switch galaxies', async ({

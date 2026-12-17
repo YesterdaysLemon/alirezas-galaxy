@@ -70,15 +70,18 @@ async function audit(url) {
 }
 const urls = args.length
   ? args
-  : (
-      await Promise.all(
-        ['data/worlds.ts', 'data/webring.ts'].map((file) =>
-          readFile(file, 'utf8'),
+  : [
+      ...new Set([
+        ...JSON.parse(await readFile('data/worlds.generated.json', 'utf8')).map(
+          (world) => world.url,
         ),
-      )
-    ).flatMap((source) =>
-      [...source.matchAll(/\burl:\s*'([^']+)'/g)].map((match) => match[1]),
-    );
+        ...[
+          ...(await readFile('data/webring.ts', 'utf8')).matchAll(
+            /\burl:\s*'([^']+)'/g,
+          ),
+        ].map((match) => match[1]),
+      ]),
+    ];
 const results = [];
 for (let start = 0; start < urls.length; start += 6)
   results.push(...(await Promise.all(urls.slice(start, start + 6).map(audit))));

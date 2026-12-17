@@ -4,6 +4,7 @@ import {
   reconcile,
   publicUrl,
   probe,
+  discoverIcon,
   GRACE_MS,
 } from '../../scripts/refresh-worlds.mjs';
 
@@ -319,5 +320,51 @@ describe('daily public world discovery', () => {
     ).toBeGreaterThan(
       Math.max(...initial.worlds.map((project) => project.orbitSlot)),
     );
+  });
+
+  it('harvests safe same-origin favicons and rejects foreign, active-SVG or HTML icons', async () => {
+    const okIcon = await discoverIcon(
+      'https://example.alirezaafshan.com',
+      async (input) => {
+        const href =
+          typeof input === 'string'
+            ? input
+            : input instanceof URL
+              ? input.href
+              : input.url;
+        if (href === 'https://example.alirezaafshan.com/')
+          return new Response(
+            '<html><head><link rel="icon" href="https://evil.example/icon.svg"><link rel="icon" href="/favicon.svg?v=2"></head></html>',
+            { headers: { 'content-type': 'text/html' } },
+          );
+        if (href === 'https://example.alirezaafshan.com/favicon.svg')
+          return new Response(
+            '<svg xmlns="http://www.w3.org/2000/svg"><circle r="4"/></svg>',
+            {
+              headers: { 'content-type': 'image/svg+xml' },
+            },
+          );
+        throw new Error(`Unexpected request: ${href}`);
+      },
+    );
+    expect(okIcon).toBe('https://example.alirezaafshan.com/favicon.svg');
+
+    const unsafeSvg = await discoverIcon(
+      'https://example.alirezaafshan.com',
+      async (input) => {
+        const href =
+          typeof input === 'string'
+            ? input
+            : input instanceof URL
+              ? input.href
+              : input.url;
+        if (href === 'https://example.alirezaafshan.com/')
+          return new Response('<link rel="icon" href="/favicon.svg">');
+        return new Response('<svg><script>alert(1)</script></svg>', {
+          headers: { 'content-type': 'image/svg+xml' },
+        });
+      },
+    );
+    expect(unsafeSvg).toBeNull();
   });
 });

@@ -61,6 +61,26 @@ function randomIndex(itemCount: number) {
 const cameraDistances = (compact: boolean) =>
   compact ? { rest: 25.5, open: 21.8 } : { rest: 20.5, open: 17.25 };
 
+/** Parse `#webring` or `#webring/<neighbor-id>`. */
+function parseWebringRoute(
+  hash: string,
+): { neighborIndex: number | null } | null {
+  if (hash === '#webring' || hash === '#webring/')
+    return { neighborIndex: null };
+  if (!hash.startsWith('#webring/')) return null;
+  const raw = hash.slice('#webring/'.length);
+  let targetId = raw;
+  try {
+    targetId = decodeURIComponent(raw);
+  } catch {
+    return { neighborIndex: null };
+  }
+  const index = galaxies.webring.worlds.findIndex(
+    (world) => world.id === targetId,
+  );
+  return { neighborIndex: index >= 0 ? index : null };
+}
+
 /** Leave a system for the galaxy view, and say so in the address. */
 function returnToGalaxy(solar: SolarSystemScene | null) {
   solar?.exit();
@@ -81,14 +101,16 @@ export function GalaxyIndex({
   onGroxArrival?: () => void;
   onGroxReturn?: () => void;
 } = {}) {
+  const embeddedRef = useRef(embedded);
   const groxArrivalRef = useRef(onGroxArrival);
   const groxReturnRef = useRef(onGroxReturn);
   const groxLeaveRef = useRef<() => boolean>(() => false);
   const [groxReturned, setGroxReturned] = useState(false);
   useEffect(() => {
+    embeddedRef.current = embedded;
     groxArrivalRef.current = onGroxArrival;
     groxReturnRef.current = onGroxReturn;
-  }, [onGroxArrival, onGroxReturn]);
+  }, [embedded, onGroxArrival, onGroxReturn]);
   const stageRef = useRef<HTMLDivElement>(null);
   const solarRef = useRef<SolarSystemScene | null>(null);
   const enterSolarRef = useRef<
@@ -113,7 +135,7 @@ export function GalaxyIndex({
   const ringPortalRef = useRef<HTMLButtonElement>(null);
   const galaxyIdRef = useRef<GalaxyId>('home');
   const travelRef = useRef<
-    (id: GalaxyId, inspect?: boolean, updateHistory?: boolean) => void
+    (id: GalaxyId, inspect?: boolean | number, updateHistory?: boolean) => void
   >(() => undefined);
   const travellingRef = useRef(false);
   const hasTravelledRef = useRef(false);
@@ -194,6 +216,11 @@ export function GalaxyIndex({
     setPreviewIndex(index);
     setExpandedPreviewIndex(null);
     setExpanded(true);
+    if (galaxyIdRef.current === 'webring' && !embeddedRef.current) {
+      const targetHash = `#webring/${encodeURIComponent(destination.id)}`;
+      if (window.location.hash !== targetHash)
+        window.history.replaceState(null, '', targetHash);
+    }
   };
 
   const expandRandomDestination = () => {
@@ -226,6 +253,12 @@ export function GalaxyIndex({
     cameraModeRef.current = 'default';
     setExpandedPreviewIndex(null);
     setExpanded(false);
+    if (
+      galaxyIdRef.current === 'webring' &&
+      !embeddedRef.current &&
+      window.location.hash.startsWith('#webring/')
+    )
+      window.history.replaceState(null, '', '#webring');
   };
 
   const pauseEmbed = (paused: boolean) => {
@@ -443,7 +476,7 @@ export function GalaxyIndex({
     travellingRef.current = false;
     let syncTravelState = true;
     let travelElapsed = 0;
-    let inspectOnArrival = false;
+    let inspectIndexOnArrival: number | null = null;
     const foregroundPosition = new THREE.Vector3(0, 1.35, 0);
     const distantSignalPosition = new THREE.Vector3();
 
@@ -657,10 +690,21 @@ export function GalaxyIndex({
 
     travelRef.current = (id, inspect = false, updateHistory = true) => {
       if (solar.active) return;
-      if (!galaxies[id].worlds.length) return;
+      const targetWorlds = galaxies[id].worlds;
+      if (!targetWorlds.length) return;
+      const arrivalIndex =
+        typeof inspect === 'number' &&
+        inspect >= 0 &&
+        inspect < targetWorlds.length
+          ? inspect
+          : inspect
+            ? 0
+            : null;
       if (id === galaxyIdRef.current) {
-        if (inspect && travellingRef.current) inspectOnArrival = true;
-        else if (inspect) expandDestination(0);
+        if (arrivalIndex !== null && travellingRef.current)
+          inspectIndexOnArrival = arrivalIndex;
+        else if (arrivalIndex !== null) expandDestination(arrivalIndex);
+        else if (!updateHistory && expandedRef.current) collapseDestination();
         return;
       }
       collapseDestination();
@@ -683,7 +727,7 @@ export function GalaxyIndex({
       travelStart = travelProgress;
       travelTarget = id === 'webring' ? 1 : 0;
       travelElapsed = 0;
-      inspectOnArrival = inspect;
+      inspectIndexOnArrival = arrivalIndex;
       travellingRef.current = true;
       hasTravelledRef.current = true;
       setTravelling(true);
@@ -691,19 +735,24 @@ export function GalaxyIndex({
       setGalaxyId(id);
       ({ galaxy, galaxyPoints, galaxyMist, glowMaterial, softGlow, nodes } =
         galaxyScenes[id]);
-      sceneWorlds = galaxies[id].worlds;
-      activeIndexRef.current = 0;
-      previewIndexRef.current = 0;
-      setActiveIndex(0);
-      setPreviewIndex(0);
+      sceneWorlds = targetWorlds;
+      const initialIndex = arrivalIndex ?? 0;
+      activeIndexRef.current = initialIndex;
+      previewIndexRef.current = initialIndex;
+      setActiveIndex(initialIndex);
+      setPreviewIndex(initialIndex);
       lastDetailIndex = -1;
-      focusRotationRef.current = sceneWorlds[0].angle - Math.PI / 2;
+      focusRotationRef.current = sceneWorlds[initialIndex].angle - Math.PI / 2;
       cameraModeRef.current = 'default';
       if (updateHistory)
         window.history.pushState(
           null,
           '',
-          id === 'webring' ? '#webring' : '#galaxy',
+          id === 'webring'
+            ? arrivalIndex !== null
+              ? `#webring/${encodeURIComponent(sceneWorlds[arrivalIndex].id)}`
+              : '#webring'
+            : '#galaxy',
         );
     };
 
@@ -720,12 +769,18 @@ export function GalaxyIndex({
         solar.exit();
         return;
       }
-      if (!groxActive)
-        travelRef.current(
-          window.location.hash === '#webring' ? 'webring' : 'home',
-          false,
-          false,
-        );
+      if (!groxActive) {
+        const webringRoute = parseWebringRoute(window.location.hash);
+        if (webringRoute) {
+          travelRef.current(
+            'webring',
+            webringRoute.neighborIndex ?? false,
+            false,
+          );
+        } else {
+          travelRef.current('home', false, false);
+        }
+      }
     };
     window.addEventListener('popstate', onHistory);
     window.addEventListener('hashchange', onHistory);
@@ -1238,7 +1293,11 @@ export function GalaxyIndex({
         if (t === 1) {
           travellingRef.current = false;
           setTravelling(false);
-          if (inspectOnArrival) expandDestination(0);
+          if (inspectIndexOnArrival !== null) {
+            const targetIndex = inspectIndexOnArrival;
+            inspectIndexOnArrival = null;
+            expandDestination(targetIndex);
+          }
           if (parseSystemRoute(window.location.hash)) onHistory();
         }
       }

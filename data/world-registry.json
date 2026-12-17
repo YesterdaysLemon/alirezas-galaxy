@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "deniedIds": ["galaxy-menu", "oyster-house"],
+  "deniedIds": ["galaxy-menu", "oyster-house", "liaison"],
   "projects": [
     {
       "id": "portfolio",
@@ -49,7 +49,8 @@
       "status": "live",
       "glyph": "P",
       "systemId": "patterns-and-life",
-      "orbitSlot": 1
+      "orbitSlot": 1,
+      "iconSrc": "https://plato.alirezaafshan.com/favicon.svg"
     },
     {
       "id": "proof-bonsai",
@@ -198,7 +199,8 @@
       "glyph": "V",
       "showPending": true,
       "systemId": "tools-and-infrastructure",
-      "orbitSlot": 2
+      "orbitSlot": 2,
+      "iconSrc": "https://valet.alirezaafshan.com/favicon.svg"
     },
     {
       "id": "animator",
@@ -211,7 +213,8 @@
       "status": "live",
       "glyph": "✎",
       "systemId": "curiosity-and-play",
-      "orbitSlot": 4
+      "orbitSlot": 4,
+      "iconSrc": "https://animator.alirezaafshan.com/assets/favicon.svg"
     },
     {
       "id": "herald",
@@ -224,7 +227,8 @@
       "status": "live",
       "glyph": "♜",
       "systemId": "curiosity-and-play",
-      "orbitSlot": 5
+      "orbitSlot": 5,
+      "iconSrc": "https://herald.alirezaafshan.com/favicon.svg"
     },
     {
       "id": "dodeca",
@@ -388,7 +392,8 @@
       "glyph": "✎",
       "color": 12182470,
       "systemId": "ideas-and-inquiry",
-      "orbitSlot": 0
+      "orbitSlot": 0,
+      "iconSrc": "https://lyrebird.alirezaafshan.com/assets/favicon.svg"
     },
     {
       "id": "intuition",
@@ -433,6 +438,144 @@
       "glyph": "❝",
       "color": 16761523,
       "systemId": "ideas-and-inquiry",
+      "orbitSlot": 2
+    },
+    {
+      "id": "coolimages",
+      "name": "Coolimages Museum",
+      "kind": "3D image museum",
+      "url": "https://coolimages.alirezaafshan.com",
+      "description": "A walkable, Eyewitness-style 3D museum of a saved-images folder.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 32 Q32 6 60 32 Q32 58 4 32Z' fill='%23fff' stroke='%231d1a16' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%233fa38f'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23000'/%3E%3C/svg%3E",
+      "glyph": "👁",
+      "systemId": "images-and-motion",
+      "orbitSlot": 1
+    },
+    {
+      "id": "drabzin",
+      "name": "Drabzin Vectorizer",
+      "kind": "CNC & laser vectorizer",
+      "url": "https://drabzin.alirezaafshan.com",
+      "description": "Turns pictures of door and gate designs into DXF cut paths for laser and CNC cutting, entirely in the browser.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2a36'/%3E%3Cpath d='M16 4l3.5 8.5L28 16l-8.5 3.5L16 28l-3.5-8.5L4 16l8.5-3.5z' fill='none' stroke='%23e9b44c' stroke-width='2'/%3E%3C/svg%3E",
+      "glyph": "✧",
+      "systemId": "tools-and-infrastructure",
+      "orbitSlot": 7
+    },
+    {
+      "id": "interface-field-guide",
+      "name": "Field Guide",
+      "kind": "Interface specimen museum",
+      "url": "https://design.alirezaafshan.com",
+      "description": "An interactive museum of four design languages and twenty-four component specimens.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "glyph": "⊞",
+      "systemId": "images-and-motion",
+      "orbitSlot": 2
+    },
+    {
+      "id": "next-token-machine",
+      "name": "Next-Token Machine",
+      "kind": "Pixel-art token machine",
+      "url": "https://tokenloop.alirezaafshan.com",
+      "description": "How an LLM writes, one token at a time, as an animated pixel-art machine.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "https://tokenloop.alirezaafshan.com/favicon.svg",
+      "glyph": "⚙",
+      "systemId": "machines-and-minds",
+      "orbitSlot": 0
+    },
+    {
+      "id": "recursa",
+      "name": "Recursa",
+      "kind": "Native node-canvas IDE",
+      "url": "https://recursa.alirezaafshan.com",
+      "description": "The home of Recursa, a native node-canvas IDE: its front page and the signed releases installed copies update from.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "https://recursa.alirezaafshan.com/favicon.svg",
+      "glyph": "☍",
+      "systemId": "images-and-motion",
+      "orbitSlot": 0
+    },
+    {
+      "id": "share",
+      "name": "Share",
+      "kind": "Web demo gallery",
+      "url": "https://share.alirezaafshan.com",
+      "description": "Where demos of web work get shared: a small static site with one folder per demo.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "https://share.alirezaafshan.com/favicon.svg",
+      "glyph": "◫",
+      "systemId": "images-and-motion",
+      "orbitSlot": 3
+    },
+    {
+      "id": "talking-cure",
+      "name": "The Talking Cure",
+      "kind": "Machine-speech journal",
+      "url": "https://cure.alirezaafshan.com",
+      "description": "An experimental journal of machine speech, complete interviews, and philosophical readings.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "https://cure.alirezaafshan.com/favicon.svg",
+      "glyph": "⚚",
+      "systemId": "ideas-and-inquiry",
+      "orbitSlot": 3
+    },
+    {
+      "id": "urep-attendance",
+      "name": "UREP Attendance",
+      "kind": "Palm-scan app preview",
+      "url": "https://attendance.alirezaafshan.com",
+      "description": "Web preview of the UREP student attendance app for PALM reader scans.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "https://attendance.alirezaafshan.com/icon.svg",
+      "glyph": "✋",
+      "systemId": "tools-and-infrastructure",
+      "orbitSlot": 6
+    },
+    {
+      "id": "zero-stagehouse",
+      "name": "Zero & PAL Stagehouse",
+      "kind": "Agent glasshouse & stage",
+      "url": "https://zero.alirezaafshan.com",
+      "description": "One-way public glass window into Zero's White Plastic Box and @pal.delve.town, plus PAL's 24/7 sovereign Stagehouse automations.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "glyph": "⊡",
+      "systemId": "machines-and-minds",
+      "orbitSlot": 1
+    },
+    {
+      "id": "zombies",
+      "name": "Nightfall Bunker",
+      "kind": "Co-op bunker survival",
+      "url": "https://zombies.alirezaafshan.com",
+      "description": "Co-op round-based zombie survival in a boarded-up airfield bunker, with lobbies placed at the edge.",
+      "relationship": "owned",
+      "hosting": "first-party",
+      "status": "live",
+      "iconSrc": "https://zombies.alirezaafshan.com/favicon.svg",
+      "glyph": "⌖",
+      "systemId": "worlds-and-games",
       "orbitSlot": 2
     }
   ]
