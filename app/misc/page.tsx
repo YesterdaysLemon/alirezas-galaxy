@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { GalaxyIndex } from '@/components/galaxy-index';
 import { siteIdentity } from '@/data/site';
@@ -23,9 +24,9 @@ export default function MiscPage() {
       <div className="misc-sky"><GalaxyIndex scenery /></div>
       <div className="spore-corner">
         <span className="spore-canopy-spiral" aria-hidden="true" />
-        <a className="sprawl-mark" aria-label="Alireza Afshan — return home" href="/">
+        <Link className="sprawl-mark" aria-label="Alireza Afshan — return home" href="/">
           <span>alireza</span><span>afshan</span>
-        </a>
+        </Link>
       </div>
       <MiscPicker origin={siteIdentity.origin} />
     </main>

@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { badges, badgeEmbed, matchesBadge, type Badge } from '@/data/badges';
 
@@ -54,11 +56,11 @@ function Writing() {
 function Hello() {
   return (
     <section className="mx-hello">
-      <img width="200" height="40" src="/badges/orbit.png" alt="" />
+      <Image unoptimized width={200} height={40} src="/badges/orbit.png" alt="" />
       <h2>hi, i’m alireza :D</h2>
       <p>Somewhere in here there’s a <a href="https://worm.alirezaafshan.com/">worm with 302 neurons</a>, a <a href="https://fish.alirezaafshan.com/">fish tank</a> that got a little out of hand, and a <a href="https://proof-bonsai.alirezaafshan.com/">tree that grows as you prove things</a>.</p>
       <p>They all needed somewhere to live. So now every project gets a planet.</p>
-      <p>If you found your way here from somebody else’s tiny button, hello twice. Take <a href="#badges">one of mine</a> for the road, or follow the <a href="/#webring">web ring</a> to somebody else’s corner of the universe.</p>
+      <p>If you found your way here from somebody else’s tiny button, hello twice. Take <a href="#badges">one of mine</a> for the road, or follow the <Link href="/#webring">web ring</Link> to somebody else’s corner of the universe.</p>
       <a className="mx-mail" href="mailto:mail@alirezaafshan.com">mail@alirezaafshan.com</a>
     </section>
   );
@@ -98,20 +100,20 @@ function Inspector({ item, animated, origin, toggle }: {
         <span className="mx-beam" />
         <span className="mx-pad" />
         <a href={src} aria-label={`Open ${item.name} at actual size`}>
-          <img width={item.width * scale} height={item.height * scale} src={src} alt={`Alireza’s Galaxy — ${item.name}`} />
+          <Image unoptimized width={item.width * scale} height={item.height * scale} src={src} alt={`Alireza’s Galaxy — ${item.name}`} />
         </a>
       </div>
-      <div className="mx-formats" role="group" aria-label="Badge format">
+      <fieldset className="mx-formats" aria-label="Badge format">
         <button aria-pressed={animated} onClick={() => { if (!animated) toggle(); }}>Animated GIF</button>
         <button aria-pressed={!animated} onClick={() => { if (animated) toggle(); }}>Still PNG</button>
-      </div>
+      </fieldset>
       <div className="mx-actions">
         <button className="mx-primary" onClick={() => copy('HTML')}><Icon name="code" />{copied === 'HTML' ? 'Copied!' : 'Copy HTML'}</button>
         <button onClick={() => copy('Link')}><Icon name="link" />{copied === 'Link' ? 'Copied!' : 'Copy link'}</button>
         <a href={src} download={`alireza-${item.id}.${animated ? 'gif' : 'png'}`} title="Download badge" aria-label="Download badge"><Icon name="download" /></a>
       </div>
-      <span role="status" className="sr-only">{copied && copied + ' copied'}</span>
-      {manual && <textarea aria-label="Select and copy" readOnly autoFocus onFocus={(event) => event.target.select()} value={manual} />}
+      <output className="sr-only">{copied && copied + ' copied'}</output>
+      {manual && <textarea aria-label="Select and copy" readOnly onFocus={(event) => event.target.select()} value={manual} />}
     </section>
   );
 }
@@ -164,7 +166,7 @@ export function MiscPicker({ origin }: { origin: string }) {
         <header className="mx-crown">
           <span className="mx-medal" aria-hidden="true" />
           <h1>miscellaneous</h1>
-          <a href="/" aria-label="Close and return to the galaxy" title="Return to the galaxy (Esc)"><Icon name="close" /></a>
+          <Link href="/" aria-label="Close and return to the galaxy" title="Return to the galaxy (Esc)"><Icon name="close" /></Link>
         </header>
         <div className="mx-glass">
           <div className="mx-tools">
@@ -186,13 +188,13 @@ export function MiscPicker({ origin }: { origin: string }) {
                 <section className="mx-grid" aria-label="Web badges">
                   {shown.map((b) => (
                     <button key={b.id} aria-pressed={b === active} title={`${b.name} · ${b.width} × ${b.height}`} onClick={() => select(b)}>
-                      <span><img src={b.png} width={b.width} height={b.height} alt="" /></span>
+                      <span><Image unoptimized src={b.png} width={b.width} height={b.height} alt="" /></span>
                       {b.name}
                     </button>
                   ))}
                 </section>
                 <Inspector key={active.id + String(animated)} item={active} origin={origin} animated={animated} toggle={() => setAnimated(!animated)} />
-              </> : <div className="mx-empty" role="status">No matching badges. <button onClick={() => setQuery('')}>Show all badges</button></div>}
+              </> : <output className="mx-empty">No matching badges. <button onClick={() => setQuery('')}>Show all badges</button></output>}
             </div>
           ) : section === 'writing' ? <Writing /> : <Hello />}
         </div>
