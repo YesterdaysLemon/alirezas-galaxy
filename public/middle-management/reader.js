@@ -4,7 +4,7 @@
   try { if(localStorage.getItem(key)==='dark') root.dataset.theme='dark' } catch {}
   const route = () => {
     const target = {'#/tr-01':'read-tr-01.html','#/es-02':'read-es-02.html','#/wp-03':'read-wp-03.html','#/art-04':'read-art-04.html','#/changelog':'read-changelog.html','#/glossary':'read-glossary.html'}[location.hash]
-    if(target) location.replace(target)
+    if(target) location.replace(target+"?ed=2")
   }
   route()
   addEventListener('hashchange',route)

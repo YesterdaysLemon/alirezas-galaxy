@@ -1,6 +1,6 @@
 # Middle Management
 
-[Play the mill](https://alirezaafshan.com/middle-management/index.html) · [Read The missing factory](https://alirezaafshan.com/middle-management/the-missing-factory.html) · [Browse the papers](https://alirezaafshan.com/middle-management/archive.html)
+[Play the mill](https://alirezaafshan.com/middle-management/index.html?ed=2) · [Read The missing factory](https://alirezaafshan.com/middle-management/the-missing-factory.html?ed=2) · [Browse the papers](https://alirezaafshan.com/middle-management/archive.html?ed=2)
 
 The whole edition lives in `public/middle-management/`. It runs as static files with no build step, API key or model calls. Keep the directory together. To preview locally, run these commands from the repository root and open <http://localhost:8000/middle-management/index.html>.
 
@@ -17,7 +17,7 @@ node docs/middle-management/replay.cjs | cmp - public/middle-management/results.
 
 The second command prints nothing on a byte-for-byte match. The scripts use only Node’s standard library. The [casting note](casting.txt) records the initial prediction. The game’s **Cast & results** panel shows the role instructions, the orders and the memos.
 
-Tape 105 contains the four original performances. Basil and Moss chose the same orders. Tapes 106 through 361 replay those fixed orders under each register policy, giving 4,096 additional rows. We selected tape 278 after seeing the outcomes. Open [the replay](https://alirezaafshan.com/middle-management/index.html#factory) to inspect that reversal. To replace a script, edit a copy of `cast.js` and give the new run its own results file.
+Tape 105 contains the four original performances. Basil and Moss chose the same orders. Tapes 106 through 361 replay those fixed orders under each register policy, giving 4,096 additional rows. We selected tape 278 after seeing the outcomes. Open [the replay](https://alirezaafshan.com/middle-management/index.html?ed=2#factory) to inspect that reversal. To replace a script, edit a copy of `cast.js` and give the new run its own results file.
 
 ## The second casting
 
@@ -28,7 +28,7 @@ node docs/middle-management/second.cjs
 node docs/middle-management/clove.cjs
 ```
 
-[Stage the second casting](https://alirezaafshan.com/middle-management/index.html#second) to run either register policy on the orders from any seat. The second command checks the rosters, edited orders and interruption in *Software Lidocaine*. The game uses the same engine as the first edition.
+[Stage the second casting](https://alirezaafshan.com/middle-management/index.html?ed=2#second) to run either register policy on the orders from any seat. The second command checks the rosters, edited orders and interruption in *Software Lidocaine*. The game uses the same engine as the first edition.
 
 ## Assemble the subdomain edition
 

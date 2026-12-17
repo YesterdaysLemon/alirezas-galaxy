@@ -52,7 +52,7 @@
   function init() {
     if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal ||
         location.pathname.endsWith('/read-glossary.html')) return
-    const links = document.querySelectorAll('main a[href^="read-glossary.html#"], a[href="read-glossary.html"][data-drawer]')
+    const links = document.querySelectorAll('main a[href^="read-glossary.html"][href*="#"], a[href^="read-glossary.html"][data-drawer]')
     if (!links.length) return
     const drawer = document.createElement('dialog')
     drawer.id = 'iems-lexicon'
@@ -101,8 +101,8 @@
         <h2 tabindex="-1" id="iems-term-title">${name}</h2>
         <p>${meaning}</p><p>${example}</p>
         <div class="lx-tag">In the papers</div>
-        ${related.map(([label,path]) => `<a href="read-${path.replace('#','.html#')}">${label}</a>`).join('')}
-        <a href="read-glossary.html#${id}">Full definition →</a>`
+        ${related.map(([label,path]) => `<a href="read-${path.replace('#','.html?ed=2#')}">${label}</a>`).join('')}
+        <a href="read-glossary.html?ed=2#${id}">Full definition →</a>`
       drawer.scrollTop = 0
       if (drawer.open) body.querySelector('h2').focus({preventScroll:true})
     }
@@ -113,7 +113,7 @@
       body.innerHTML = `<h2 id="iems-term-title">Glossary</h2>
         <input type="search" aria-label="Find a term" placeholder="Find a term" autocomplete="off">
         <div role="status" class="lx-status"></div><div class="lx-results"></div>
-        <a href="read-glossary.html">Full glossary →</a>`
+        <a href="read-glossary.html?ed=2">Full glossary →</a>`
       const input = body.querySelector('input')
       const results = body.querySelector('.lx-results')
       input.value = query

@@ -37,13 +37,17 @@ for old,new in mapping.items():
   shutil.copyfile(source,destination)
   continue
  s=source.read_text(encoding='utf-8')
+ # New hostname, clean page paths. Keep versioned asset links.
+ s=s.replace('.html?ed=2','.html')
  if old.endswith('.html'):
   s=s.replace('index.html','middle-management.html').replace('archive.html','index.html')
   s=s.replace(MIRROR,LIVE)
   if a.original:s=s.replace(LIVE+'#/','instruments.html#/')
  if old=='reader.js' and a.original:
   # Bookmarks using the old hash router continue to open the interactive instruments.
-  s=s.replace('if(target) location.replace(target)',"""if(location.hash.startsWith('#/')) location.replace('instruments.html'+location.hash)""")
+  route='if(target) location.replace(target+"?ed=2")'
+  if route not in s:bail('Update the hash router for the revised reader.')
+  s=s.replace(route,"""if(location.hash.startsWith('#/')) location.replace('instruments.html'+location.hash)""")
  destination.write_text(s,encoding='utf-8')
 shutil.copyfile(out/'index.html',out/'archive.html')
 print('Staged',out)

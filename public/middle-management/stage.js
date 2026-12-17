@@ -181,7 +181,7 @@ function compare(start=0,seats=false){
   modal('Compare crews','<p>Four casts, one tape. '+ (recorded.length?'Replay the '+end+' recorded or queued orders.':'Preview twelve shifts with the current order first, then '+(current().job==='hold'?'hold stock.':'ship all.'))+' Keep the weather, wrench hits and purchase requests fixed. Manual settings apply when Pip is away.</p>'+
     '<p><label>Start at shift <select id="from">'+orders.map((_,i)=>'<option value="'+i+'" '+(i===start?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></label> through '+end+'.</p>'+
     '<p><label><input type="checkbox" id="seats" '+(seats?'checked':'')+'> Keep both chairs occupied</label><br>'+(seats?'An absent manager’s stand-in neither decides nor works the floor.':'Each absent manager goes back to the floor.')+'</p>'+
-    '<h3>Who ships the most?</h3><p>'+M.casts.map(([n],i)=>btn('bet:'+i,n)).join(' ')+'</p><p>'+btn('bet:4','Run without a bet')+'</p><div id="results"></div><p><a href="read-lido.html#fork">Software Lidocaine, §2.1</a> · <a href="#bets" data-open="bets">Prediction book ('+bets.length+')</a></p>')
+    '<h3>Who ships the most?</h3><p>'+M.casts.map(([n],i)=>btn('bet:'+i,n)).join(' ')+'</p><p>'+btn('bet:4','Run without a bet')+'</p><div id="results"></div><p><a href="read-lido.html?ed=2#fork">Software Lidocaine, §2.1</a> · <a href="#bets" data-open="bets">Prediction book ('+bets.length+')</a></p>')
   $('from').onchange=()=>compare(+$('from').value,seats)
   $('seats').onchange=()=>compare(start,!seats)
 }
@@ -330,7 +330,7 @@ function weatherLab(seed=278,index=2){
     '<h3>Same script across 256 weather tapes</h3>'+
     grid(['Minutes','Mean sent','Contracts met'],total.map((a,i)=>[names[i],mean(a),a.filter(x=>x>=140).length+' / 256']))+
     '<p>These replays use the original cast. In a <a href="#second" data-open="second">second casting</a> we gave the actors advance notice. Each Play button loads the corresponding run with the register rule in effect.</p>'+
-    '<p><a href="#players" data-open="actors">Read the original experiment</a> · <a href="read-posi.html#cybersyn">Exception reporting in POSIWID</a></p>')
+    '<p><a href="#players" data-open="actors">Read the original experiment</a> · <a href="read-posi.html?ed=2#cybersyn">Exception reporting in POSIWID</a></p>')
 }
 if(location.hash==='#factory')weatherLab()
 if(location.hash==='#cell')openPage('cell')
@@ -361,6 +361,6 @@ function secondCasting(){
     '<p>Keep the orders from seats 1 and 4. Return the clerk to the press. Watch the spare power after the fourth bell.</p>'+
     grid(['Bell','Power, clerk','Power, paper','Sent, clerk','Sent, paper'],clerk.map((r,i)=>[i+1,r.after.charge,ink[i].after.charge,r.after.shipped,ink[i].after.shipped]))+
     '<p>Power is the charge left after each shift. Deliveries are cumulative.</p>'+
-    '<p><a href="the-missing-factory.html#second">Read the field note</a></p>')
+    '<p><a href="the-missing-factory.html?ed=2#second">Read the field note</a></p>')
 }
 if(location.hash==='#second')secondCasting()
