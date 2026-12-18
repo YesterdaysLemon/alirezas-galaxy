@@ -114,7 +114,7 @@
   "dmelanogaster": {
     "url": "https://fly.alirezaafshan.com",
     "everHealthy": true,
-    "failedSince": "2026-12-17T16:44:04.761Z",
+    "failedSince": null,
     "systemId": "patterns-and-life",
     "orbitSlot": 5
   },
