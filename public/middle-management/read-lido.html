@@ -40,27 +40,32 @@
 <details><summary>Contents</summary><ul class="contents">
 <li><a href="#epistasis">1. What the committee can miss</a></li>
 <li><a href="#lidocaine">2. Software lidocaine</a></li>
-<li><a href="#fork">2.1. Clove’s factory</a></li>
+<li><a href="#fork">2.1. Who should staff the office?</a></li>
 <li><a href="#clutch">3. A manual clutch</a></li>
 <li><a href="#sociology">4. The colony before the ant</a></li>
 <li><a href="#weather">5. What to measure</a></li>
-<li><a href="#blueprint">6. Recursa and the experiment record</a></li>
+<li><a href="#blueprint">6. What to put on the receipt</a></li>
 <li><a href="#question">Open question</a></li></ul></details>
 <h2 id="epistasis">1. What the committee can miss</h2>
 <p>Give an automated laboratory a budget and a rule. Make one change. Keep it if the score improves. Otherwise go back to the last good version and try something else.</p>
-<p>Some pairs of changes can never get past this rule. Each makes the current version worse. Each makes the version with its partner better. The sign of each effect depends on which other change has already been made. Call that <em>reciprocal sign epistasis</em>.</p>
+<p>Suppose the laboratory runs a factory. It tries taking a worker off the line to inspect the goods. Deliveries fall. It puts the worker back and tries assigning someone to dispatch. Deliveries fall again. The laboratory has now finished its investigation of the office.</p>
+<p>It has yet to ask what the dispatcher could do with the inspector’s report.</p>
+<p>Sometimes either appointment on its own makes matters worse, and each helps once the other is in place. The effect of each change reverses sign in the presence of the other. The name for this pattern, borrowed from genetics, is <em>reciprocal sign epistasis</em>.</p>
 <h3 id="arch">The timber under the arch</h3>
-<p>The mason gets a temporary allowance of timber. During construction the timber carries the stones. Once the arch closes, the mason takes it away. At which of those two dates would you like to run the ablation?</p>
-<p>In a companion draft, <em>Viscoelastic Minds</em>, we imagined three mechanisms. A busy expert gradually loses sensitivity. A record of work accumulates until a gate closes the input. During the quiet interval, sensitivity recovers. In isolation one mechanism might leave an expert deaf and another might shut its eyes halfway through a conversation.</p>
-<p>It is easy to tell a story in which the three together settle into a useful rhythm. It is just as easy to build a gate that closes once and never opens again. Let the laboratory try the bundle, then measure how long the gate stays closed and what the expert can do when it reopens. Charge the bundle for the whole interval.</p>
+<p>The mason gets a temporary allowance of timber. During construction the timber carries the stones. Once the arch closes, the mason takes it away. If you want to know what the timber contributed, when do you try taking it away?</p>
+<p>We ran into the same question on paper while drafting <em>Viscoelastic Minds</em>. Imagine a piece of software that gets less sensitive to a signal the longer it works. A counter closes a gate on the incoming signal after a set amount of work. During the quiet interval the software recovers its sensitivity.</p>
+<p>It is easy to tell a story in which the three mechanisms settle into a useful rhythm. It is just as easy to build a gate that closes once and never opens again. Let the laboratory try all three together. Time the silence. Test what the software can pick up when the gate reopens. Charge it for the whole interval.</p>
 <h2 id="lidocaine">2. Software lidocaine</h2>
 <p>“What happens if we never hire an inspector?” and “What happens if our inspector goes home at noon?” are wonderfully different questions. In the second factory, half a day’s work has already been arranged on the understanding that there would be an inspector.</p>
-<p>Software lidocaine is the second experiment. Save a checkpoint. Continue one copy as usual. In another, interrupt the inspector’s contribution for a specified interval. Let the rest of the system answer back. At the end of the interval restore the inspector and keep watching. A reversible switch can leave a perfectly irreversible afternoon.</p>
+<p>We call the second experiment <em>software lidocaine</em>. Save a copy of the factory at noon, a checkpoint you can return to. Continue one copy as usual. In another, interrupt the inspector’s contribution for a specified interval. Let the rest of the system answer back. At the end of the interval restore the inspector and keep watching. A reversible switch can leave a perfectly irreversible afternoon.</p>
 <p>First rehearse with two untouched copies. Record the inputs, program version, pending work, clock and order of events. Keep the copies away from real customers and live purchases. If the untouched copies disagree, measure that variation before attributing a difference to the switch. A shared random seed can still leave two branches drawing different numbers for tomorrow’s weather if one made an extra draw today.</p>
-<h3 id="fork">2.1. Clove’s factory</h3>
-<p>In <a href="the-missing-factory.html?ed=2">Middle Management</a>, the weather for twelve shifts is written down before the first bell. Pip dispatches workers. Kit inspects the output and repairs up to four rejects a shift. When both are on duty, Pip can use Kit’s reading of the dies to plan for good widgets. When Pip is away, the floor follows the director’s written instructions.</p>
-<p>We chose Clove’s script after looking at the results because it makes the problem unusually easy to see. Clove originally scheduled Kit for the last five shifts and Pip for none. That run delivered <strong>144</strong> widgets against a contract for 140.</p>
-<p>Now take the checkpoint just before the first bell on tape 105. Keep Clove’s purchases and manual settings, with no register and no wrench. Replace the staffing schedule with each of four constant rosters. Count deliveries through bell twelve. Run the comparison twice.</p>
+<h3 id="fork">2.1. Who should staff the office?</h3>
+<p>In the Institute’s game <em>Middle Management</em>, a mill has twelve shifts to deliver 140 good widgets. It starts with six mice. A mouse can turn a dynamo to supply power or work a press to stamp up to four blanks. There are also two desks in the office. Each costs the floor a mouse.</p>
+<p>Kit, the inspector, can repair up to four rejects a shift. Pip, the dispatcher, decides how many mice to put on the dynamos and how many on the presses. Working alone, Pip tries to stamp as many blanks as possible, crooked ones included.</p>
+<p>With Kit in the office, Pip gets a report on the dies before the presses start. Now Pip can spend power to align the dies and divide up the crew to get the most <em>good</em> widgets. If Pip is on the floor, the mice follow the director’s written settings.</p>
+<p>We <a href="the-missing-factory.html?ed=2">asked an AI assistant</a> to play Clove, the mouse directing this mill. Clove had to write all twelve orders in advance. The forecast, tape 105, gave the power and fault rate for each shift. Clove left the office empty for seven shifts, then put Kit on inspection for the last five. The dock signed for <strong>144</strong>.</p>
+<p>We picked this script after seeing the results. Suppose the committee insists on a permanent appointment. Who gets a desk?</p>
+<p>Go back to the moment before the first bell. Keep the forecast, purchase requests and written settings. There’s no register to carry an unpaid request forward and nobody throws a wrench into the works. Try each of the four rosters for all twelve shifts. Count deliveries twice, once letting an idle manager work the floor and once requiring the mouse to stay at the desk.</p>
 <div class="table" tabindex="0" role="region" aria-label="Deliveries under four constant management assignments">
 <table>
 <thead><tr><th scope="col">On duty</th><th scope="col">Off duty on the floor</th><th scope="col">Off duty at the desk</th></tr></thead>
@@ -72,18 +77,21 @@
 </tbody>
 </table></div>
 <p>In the first comparison, every mouse relieved of office duty goes back to work on the floor. The committee starts with 124. Appointing Pip costs 31 widgets. Appointing Kit costs six. The committee adjourns.</p>
-<p>If Kit is already in office, appointing Pip <em>adds</em> 21 widgets. If Pip is already there, appointing Kit adds 46. Together they beat the empty office by 15. The contract is missed by one.</p>
+<p>If Kit is already in office, appointing Pip <em>adds</em> 21 widgets. If Pip is already there, appointing Kit adds 46. Together they beat the empty office by 15.</p>
 <p>How far wrong would we have been if we had simply added the two solo effects? We would have expected 124 − 31 − 6 = 87. The difference between 139 and 87 is the interaction, measured here in delivered widgets.</p>
 <p class="display"><i>E</i> = both − Pip alone − Kit alone + neither<br>139 − 93 − 118 + 124 = <strong>52</strong></p>
-<p>The distinction between 52 and 15 matters a great deal to the customer.</p>
+<p>The two managers deliver 139. The customer would still like the last widget.</p>
 <p>In the second comparison an idle mouse stays at the desk. The floor starts with four workers in every branch. Now either appointment helps on its own, and the interaction drops to 139 − 81 − 103 + 51 = <strong>6</strong>. One experiment asks whether to staff the office. The other asks whether to let the people already sitting there do anything.</p>
 <h3 id="first-bell">One numeral in the work order</h3>
-<p>Look at Kit’s first shift alone, with Pip back on the floor. Clove assigned three mice to the dynamos. That leaves two at the presses. They can stamp eight blanks. Kit saves every defective one. The second factory costs nine.</p>
-<p>Change the three to a two on that first order only. Three mice can now press twelve blanks, and the two dynamos supply enough power. Kit repairs the three rejects. The factory opens next shift. Kit alone now delivers <strong>150</strong> over the twelve bells. The office with both managers still delivers 139. Pip had authority to ignore the numeral all along.</p>
+<p>Clove’s first order was to buy a second factory. Each factory can stamp twelve blanks a shift. A second one costs nine good widgets. With all six mice on the floor, three run the dynamos and three stamp twelve blanks. Three come out crooked. Clove has exactly enough.</p>
+<p>Give Kit the inspection job from the first bell. Clove’s order still puts three mice on the dynamos. That leaves two at the presses. They stamp eight blanks. Kit repairs both rejects. All eight are perfect.</p>
+<p>At the next bell the order says to hire a mouse. The request for a factory lapses.</p>
+<p>Change the number of mice on dynamos from three to two on that first order only. Three mice can now press twelve blanks, and the two dynamos supply enough power. Kit repairs the three rejects. The factory opens next shift. Kit alone now delivers <strong>150</strong> over the twelve bells. The office with both managers still delivers 139. Pip had authority to ignore the numeral all along.</p>
 <p>There is a temptation here to put “works well with others” on Pip’s personnel record. The finding belongs to a particular work order, a staffing rule, a tape and a deadline. Change the handwriting on the work order and you owe Pip another hearing.</p>
 <h3 id="tenth-bell">The afternoon after</h3>
-<p>Now for a short dose of lidocaine. Restore Clove’s original orders on tape 105. For shift ten alone, send Kit back to the floor. The extra pair of hands stamps four more blanks. With nobody to repair the rejects, the shift ships 24 good widgets instead of 25. The cost so far is one.</p>
-<p>Kit returns to the office at eleven. The battery has four units of charge left where it would have had eight. This shift ships 19 instead of 22. Both lines ship 25 at the last bell. The factory finishes at exactly 140.</p>
+<p>So much for the permanent appointments. Would you lend the press your inspector for one shift?</p>
+<p>Restore Clove’s original orders on tape 105. For shift ten alone, send Kit back to the floor. The extra pair of hands stamps four more blanks, bringing the count from 28 to 32. With nobody to repair the rejects, the shift ships 24 good widgets instead of 25. The cost so far is one.</p>
+<p>Each of those four extra blanks used one unit of power. Kit returns to the office at eleven to find four units in the battery where there would have been eight. The presses run out of power. This shift ships 19 instead of 22. Both lines ship 25 at the last bell. The factory finishes at exactly 140.</p>
 <p>Three quarters of the cost of Kit’s absence appeared on a shift Kit worked.</p>
 <details><summary>Repeat the calculation</summary>
 <p>Open <a href="index.html?ed=2#players">Cast &amp; results</a> and choose <strong>Play</strong> on Clove’s row. Before running a shift, select <strong>Compare crews</strong>. Start at shift 1 and choose <strong>Run without a bet</strong>. Repeat with <strong>Keep both chairs occupied</strong> checked. Close the comparison, move <strong>Dynamos</strong> from 3 to 2 and compare again with the chairs unchecked.</p>
@@ -108,17 +116,18 @@ compare(edited, false)</code></pre>
 <h2 id="clutch">3. A manual clutch</h2>
 <h3 id="frontier">Leave a way to do the job by hand</h3>
 <p>I would like the factory to run while I am asleep. I would also like to spend an entire afternoon learning how to do one of its jobs badly.</p>
-<p>Recursa is our proposed view into a factory too large for any one person or model to hold in view. Pick a desk. Take a copy of the queue. Do the next job by hand. Before looking at what the machine did, say where you think your decision will show up. The interesting part is often the desk you forgot would have to live with it.</p>
+<p>I’d have been rather pleased with myself for getting the press up to 32 blanks. I doubt I’d have gone straight to the battery.</p>
+<p>We’d like to leave a researcher the same opportunity in an automated laboratory. Our proposed controls, which we call Recursa, would let you pick a desk, copy its queue and do the next job by hand. Before looking at what the machine did, say where you think your decision will show up. The interesting part is often the desk you forgot would have to live with it.</p>
 <h3 id="wrench">Throwing a wrench</h3>
-<p>Strike a spring and listen for the other springs. In the mill a wrench spoils one shift’s work before alignment and repairs. Replay the shift without the hit. Compare the deliveries at each bell, then compare the power and the stock left over. Even if today’s shipment is identical, tomorrow’s purchase may be out of reach.</p>
-<p>“Hey, you reinvented the Shelf index poorly” is a more difficult wrench to throw twice. Keep the exact complaint and the state just before it arrived. If the complaint arrived because the index was already failing, a simple before-and-after graph has the cause running in both directions.</p>
+<p>In the game, <strong>Throw wrench</strong> makes every blank on the next shift faulty before alignment and repairs. Replay the shift without the hit. Compare the deliveries at each bell, then compare the power and the stock left over. Even if today’s shipment is identical, tomorrow’s purchase may be out of reach.</p>
+<p>“We tried that last week. Did you read the notes?” is a more difficult wrench to throw twice. Suppose a colleague writes this halfway through a job. Keep the exact complaint and the state just before it arrived. The complaint may have changed the course of the work. Quite possibly the course of the work provoked the complaint.</p>
 <h2 id="sociology">4. The colony before the ant</h2>
 <h3 id="colony">A clean plastic dish</h3>
 <p>Follow an ant to a fork in the trail. Some of the information it can use is outside its exoskeleton, in the evaporating trace laid down by its nestmates. Put the ant in a clean plastic dish. What have you just erased from the experiment?</p>
-<p>In a software factory, try the less conspicuous version. Give a new shift the same repository and the same unfinished task. In one copy, leave the previous shift’s notes on the Shelf. In another, remove only the note explaining why the obvious solution was abandoned. In a third, remove an unrelated note of the same length. Record whether the new shift repeats the failed attempt and how much work it spends finding out.</p>
+<p>In a software factory, try the less conspicuous version. Give each new crew a copy of the same code and the same unfinished task. In one copy, leave the previous shift’s notes in the shared files. In another, remove only the note explaining why the obvious solution was abandoned. In a third, remove an unrelated note of the same length. Record whether the new shift repeats the failed attempt and how much work it spends finding out.</p>
 <p>Now interrupt the reader of the note instead of removing the note. Does anybody else bring it to the meeting? That is one way to locate a memory whose address, until now, has been the name of a colleague.</p>
 <h2 id="weather">5. What to measure</h2>
-<p>A busy office draws beautiful weather maps. Watch the bursts of activity, the trails of reused files and the traffic across model families. Before calling any of it useful, write down what it ought to predict on the next shift.</p>
+<p>A log can tell us that every member of the new shift opened the notes. I’d like to know whether the shift got its morning back. Before looking at the next shift, write down what you expect to see if the notes helped.</p>
 <div class="table" tabindex="0" role="region" aria-label="Questions for a research factory"><table class="wide"><thead><tr><th scope="col">Observation</th><th scope="col">Another explanation</th><th scope="col">Check</th></tr></thead>
 <tbody>
 <tr><th scope="row">The same task returns every minute.</th><td>A clock is asking again after a silent failure.</td><td>Count distinct state changes between requests.</td></tr>
@@ -127,8 +136,9 @@ compare(edited, false)</code></pre>
 <tr><th scope="row">Deliveries recover after a desk goes quiet.</th><td>The night shift absorbed the backlog.</td><td>Count the night shift’s hours and tomorrow’s outstanding orders.</td></tr>
 </tbody></table></div>
 <p>The third case is also the <a href="read-wp-03.html?ed=2#causal-say">problem of two voices keeping time</a>. A common clock can sound remarkably like a conversation.</p>
-<h2 id="blueprint">6. Recursa and the experiment record</h2>
-<p>For the proposed Superdark Factory, every automated job would expose three things to a visiting researcher. Show the input it received. Let the visitor suspend its contribution in a copy. Leave a receipt for what the visitor changed.</p>
+<h2 id="blueprint">6. What to put on the receipt</h2>
+<p>We call the proposed laboratory the Superdark Factory. The visitor at the controls should be able to inspect the instructions a desk received, interrupt its work in a copy and leave a receipt.</p>
+<p>Imagine finding a slip that says “Without the inspector we delivered 93.” You’ll want to know who else was on duty, where the inspector went and when we stopped counting.</p>
 <h3 id="schema">An example receipt</h3>
 <p>The following is a proposed record for the first comparison above. The <a href="mill.js?v=2">mill</a> and <a href="cast.js?v=2">cast</a> files supply the rules and the orders. Keep the exact versions alongside the record.</p>
 <pre><code>{
@@ -146,7 +156,7 @@ compare(edited, false)</code></pre>
 }</code></pre>
 <h3 id="principles">What to keep</h3>
 <p>Keep the run that made you suspect something. Keep the untouched copy. Keep the instructions that an absent manager left behind. And when a second experiment changes your mind about the first, keep both.</p>
-<aside class="lens" id="question"><h2>Open question</h2><p><strong>What does it cost to put the office back?</strong></p><p>Try Clove’s original schedule on tape 109. Take Kit out of the office for one shift at a time, from bell eight through twelve. Which interruptions cost the factory its contract? Could you have picked them from the information available when the bell rang?</p><p><a href="#fork">Clove’s factory</a> · <a href="read-posi.html?ed=2#cybersyn">The exception desk →</a></p></aside></article>
+<aside class="lens" id="question"><h2>Open question</h2><p><strong>What does it cost to put the office back?</strong></p><p>On tape 109, Clove’s original schedule delivers exactly 140. In <a href="index.html?ed=2#factory">The missing factory</a>, select Clove, enter 109, run the test and choose Play beside No register. Start each trial afresh. Uncheck Kit to send the inspector back to the floor for just the eighth shift in the first trial, just the ninth in the second, and so on through shift twelve. Which interruptions cost the factory its contract? Could you have picked them from the information available when the bell rang?</p><p><a href="#fork">Clove’s factory</a> · <a href="read-posi.html?ed=2#cybersyn">The exception desk →</a></p></aside></article>
 </main>
 <nav class="end" aria-label="Continue reading"><a href="#top">Back to top</a><a href="read-posi.html?ed=2">POSIWID →</a></nav>
 <footer><nav aria-label="Colophon"><a href="archive.html?ed=2">Publications</a><a href="read-changelog.html?ed=2">Sources &amp; credits</a><a href="https://alirezaafshan.com/">Alireza Afshan</a></nav></footer>

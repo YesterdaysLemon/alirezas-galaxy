@@ -47,14 +47,14 @@
 <li><a href="#references">References and source notes</a></li>
 <li><a href="#question">Open question</a></li></ul></details>
 <h2 id="translation">1. A transcription loses time</h2>
-<p>A coda is a short pattern of clicks. In recordings of sperm whales in the Eastern Caribbean, <a href="https://doi.org/10.1038/s41467-024-47221-8">Sharma and colleagues</a> found that whales matched small changes in the duration of one another’s codas, even when the spacing of clicks within them differed.</p>
+<p>To join an unfamiliar conversation I’d first have to know when my turn came. Consider the coda, a short pattern of clicks made by a sperm whale. Studying the timing of these clicks in recordings from the Eastern Caribbean, <a href="https://doi.org/10.1038/s41467-024-47221-8">Sharma and colleagues</a> found that whales matched small changes in the duration of one another’s codas, even when the spacing of clicks within them differed.</p>
 <p>Suppose we had a dictionary good enough to replace every coda in an exchange with an English word. Would it preserve the little accelerations? Could we tell who hurried to catch up? If a transcriber writes the same word twice, one extraordinary piece of information may be sitting in the width of the space between them.</p>
 <h2 id="topology">2. Topology matching and acoustic cavities</h2>
-<p>We call the arrangement of possible replies a <em>topology</em>. In a toy model, draw a dot for each state of an exchange. Draw an arrow for each next move available to one of the participants. A machine that can reproduce every sound but cannot interrupt a phrase once it starts is missing some arrows.</p>
-<p>To match the two arrangements we would have to specify which moves correspond, how late each can arrive and still matter, and who can bring the exchange to a close. The acoustic cavity is the feedback loop in which each participant hears the consequences of those moves. A machine could try to keep the two rhythms together by adjusting to small departures from a common beat. We borrow the name <a href="read-glossary.html?ed=2#fringe-locking">fringe locking</a> for this maneuver.</p>
+<p>My machine can reproduce every click in a coda. You can stop halfway through yours. Can my machine do that too? We call the arrangement of possible replies a <em>topology</em>. In a toy model, draw a dot for each state of an exchange. Draw an arrow for each next move available to one of the participants. If the machine has to play to the end, it’s missing some arrows.</p>
+<p>To match the two arrangements we would have to specify which moves correspond, how late each can arrive and still matter, and who can bring the exchange to a close. The acoustic cavity is the feedback loop in which each participant hears the consequences of those moves. A machine could try to keep the two rhythms together by adjusting to small departures from a common beat. In optics a controller makes small corrections to keep a band of light in place. We borrow the name <a href="read-glossary.html?ed=2#fringe-locking">fringe locking</a> for the same sort of work here.</p>
 <p>Before we pay the machine for synchrony, let us see how much two machines can earn in separate rooms.</p>
 <h2 id="causal-say">3. Measuring Causal Say</h2>
-<p>By <a href="read-glossary.html?ed=2#causal-say">Causal Say</a> we mean the difference a participant can make to what happens next. Our first candidate measure asks how much better we can predict B’s next sound if, having heard B’s present sound, we also hear A’s.</p>
+<p>By <a href="read-glossary.html?ed=2#causal-say">Causal Say</a> we mean the difference a participant can make to what happens next. Call the two speakers A and B. Our first candidate measure asks how much better we can predict B’s next sound if, having heard B’s present sound, we also hear A’s.</p>
 <p class="display" data-tex="\mathcal{C}_{S}(A \to B) = I(B_{t+1} ; A_t \mid B_t)">𝒞<sub>S</sub>(A → B) = I(B<sub>t+1</sub> ; A<sub>t</sub> | B<sub>t</sub>)</p>
 <p>Here A and B record one observation per beat. The expression on the right is conditional mutual information, a one-step form of transfer entropy. We use base-two logarithms, so the answer comes in bits. The name on the left makes a promise the expression on the right cannot keep.</p>
 <h3 id="two-boxes">Two boxes and a coin</h3>
@@ -64,7 +64,7 @@
 <li><strong>Echo.</strong> B hears A and repeats whatever it heard one beat later. B has no view of the coin.</li>
 </ol>
 <p>For any sequence of tosses the recordings agree exactly. B’s present sound tells us how the <em>previous</em> coin fell. The next sound is still a fair bet, one bit of uncertainty. Hearing A settles it, leaving zero bits. Both arrangements score <strong>one bit</strong>, the largest possible score for a binary reply.</p>
-<p>Now make a second copy of each run. Keep the coins fixed and reverse A’s action on a single beat. The table enumerates the four equally likely cases after the first beat.</p>
+<p>Now I get my missed cue. Make a second copy of each run. Keep the coins fixed and reverse A’s action on a single beat. On heads, withhold the click. On tails, supply one. The table enumerates the four equally likely cases after the first beat.</p>
 <div class="table" tabindex="0"><table>
 <caption>B’s next sound after a missed cue</caption>
 <thead><tr><th scope="col">B now</th><th scope="col">A as written</th><th scope="col">B next, original</th><th scope="col">B next, shared script</th><th scope="col">B next, echo</th></tr></thead>
@@ -74,11 +74,11 @@
 <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
 <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
 </tbody></table></div>
-<p>Count how often B changes its next sound. Under the shared script, zero times in four. Under the echo, four in four. These are exact consequences of the wiring. The <a href="read-lido.html?ed=2#fork">fork</a> lets us ask a question that even an infinitely long recording of these two boxes could never answer.</p>
+<p>In the second row A was due to click and kept quiet. The box with the script gives a faultless imitation of the missing click. The echo keeps quiet. Now count how often B changes its next sound. Under the shared script, zero times in four. Under the echo, four in four. These are exact consequences of the wiring. Call the split into two copies of the same moment a <a href="read-lido.html?ed=2#fork">fork</a>. Even an infinitely long recording of these boxes could never tell us whether B needed to hear A.</p>
 <p>So A has a say in B’s next move in the second arrangement. How much say does B have? We have just given our highest possible mark for responsiveness to a box constitutionally incapable of declining an invitation.</p>
 <h2 id="ward-circle">4. The Bioacoustic Ward Circle</h2>
 <p>The fork is a privilege of the paper experiment. A second encounter with an animal would already have a different history. Human sound can <a href="https://www.fisheries.noaa.gov/national/science-data/ocean-noise">disrupt communication and feeding, cause stress and damage hearing</a>. Nothing in the calculation above licenses a transmission.</p>
-<p>The original instrument names three safeguards collectively as BWC-04. Here is what remains unresolved in that sketch.</p>
+<p>The original proposal calls its three safeguards the Bioacoustic Ward Circle, or BWC-04. Here is what remains unresolved in that sketch.</p>
 <ul>
 <li><strong>Hardware cutoff.</strong> The plate’s 140 dB re 1 µPa has no specified measurement window or demonstrated safety basis. A number on a dial supplies neither.</li>
 <li><strong>Entropy watchdog.</strong> The proposed alarm at a drop of 3.5 standard deviations in the entropy of vocal pacing assumes we know what that change means. We have no validated link to distress.</li>
@@ -98,7 +98,7 @@
 <p>Rendell, L., &amp; Whitehead, H. (2003). Vocal cultures in whales and dolphins. Biological Reviews, 78(1), 81–118.</p>
 <p>The <a href="https://www.cambridge.org/core/journals/biological-reviews/article/abs/animal-colour-vision-behavioural-tests-and-physiological-concepts/E891E02877C5ABBE5FDA96DC468DA300">pages cited</a> belong to an article on animal colour vision. The authors’ 2001 paper above is related reading.</p>
 </details>
-<aside class="lens" id="question"><h2>Open question</h2><p><strong>If two voices keep time, who is answering whom?</strong></p><p>Give B one more move. It can close the exchange. On one copy of the tape, B exercises that option. On the other, it simply misses a beat. What would A need to hear to tell the two apart? Who gets to decide what A should do until it knows?</p><p><a href="#causal-say">Back to the argument</a> &nbsp; · &nbsp; <a href="read-essay.html?ed=2#alignment">Alignment as first contact →</a></p></aside></article>
+<aside class="lens" id="question"><h2>Open question</h2><p><strong>If two voices keep time, who is answering whom?</strong></p><p>Give B one more move. It can close the exchange. On one copy of the tape, B exercises that option. On the other, it simply misses a beat. Stop both tapes on the silence. You have a finger on A’s switch. What would you need to hear to tell the two apart? Who gets to decide whether to send the next click while you’re finding out?</p><p><a href="#causal-say">Back to the argument</a> &nbsp; · &nbsp; <a href="read-essay.html?ed=2#alignment">Alignment as first contact →</a></p></aside></article>
 </main>
 <nav class="end" aria-label="Continue reading"><a href="#top">Back to top</a><a href="read-art-04.html?ed=2">Sentience Engineering →</a></nav>
 <footer><nav aria-label="Colophon"><a href="archive.html?ed=2">Publications</a><a href="read-changelog.html?ed=2">Sources &amp; credits</a><a href="https://alirezaafshan.com/">Alireza Afshan</a></nav></footer>
