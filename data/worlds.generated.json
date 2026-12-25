@@ -574,5 +574,19 @@
     "glyph": "⌖",
     "systemId": "worlds-and-games",
     "orbitSlot": 2
+  },
+  {
+    "id": "philosophy",
+    "name": "Department of Philosophy",
+    "kind": "Public project",
+    "url": "https://philosophy.alirezaafshan.com",
+    "description": "The public reading room of the Department of Philosophy.",
+    "relationship": "owned",
+    "hosting": "first-party",
+    "status": "live",
+    "glyph": "✦",
+    "iconSrc": "https://philosophy.alirezaafshan.com/seal.svg",
+    "systemId": "ideas-and-inquiry",
+    "orbitSlot": 5
   }
 ]

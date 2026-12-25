@@ -1558,5 +1558,73 @@
       "reason": "family-full",
       "stayed": "frontier/5"
     }
+  },
+  {
+    "id": "philosophy",
+    "classifiedAt": "2026-12-25T17:16:39.781Z",
+    "model": "jev-1.13.0",
+    "requestSha256": "d65c9831d119660e938674fe090c180a2ad7eb57000720967257530b26a6380b",
+    "answers": {
+      "family": {
+        "choice": "ideas-and-inquiry",
+        "confidence": 0.98,
+        "probabilities": {
+          "patterns-and-life": 0,
+          "curiosity-and-play": 0,
+          "tools-and-infrastructure": 0,
+          "ideas-and-inquiry": 0.98,
+          "worlds-and-games": 0,
+          "places-and-maps": 0,
+          "machines-and-minds": 0.02,
+          "images-and-motion": 0,
+          "none-of-these": 0
+        }
+      },
+      "kind": {
+        "choice": "culture",
+        "confidence": 0.51,
+        "probabilities": {
+          "ocean": 0.01,
+          "garden": 0.12,
+          "desert": 0.01,
+          "folds": 0.21,
+          "culture": 0.59,
+          "gas": 0.06
+        }
+      },
+      "label": {
+        "choice": "journal",
+        "confidence": 0.33,
+        "probabilities": {
+          "browser-game": 0,
+          "simulation": 0.05,
+          "explainer": 0,
+          "essay": 0.2,
+          "journal": 0.39,
+          "museum": 0.35,
+          "tool": 0,
+          "infrastructure": 0,
+          "studio": 0.01,
+          "music": 0,
+          "visual": 0,
+          "atlas": 0
+        }
+      },
+      "theme": {
+        "choice": "words-and-stories",
+        "confidence": 1,
+        "probabilities": {
+          "sound-and-stage": 0,
+          "words-and-stories": 1,
+          "money-and-markets": 0,
+          "bodies-and-health": 0
+        }
+      }
+    },
+    "decision": {
+      "place": "family",
+      "systemId": "ideas-and-inquiry",
+      "orbitSlot": 5
+    }
   }
 ]

@@ -42,5 +42,9 @@
   "zero-stagehouse": {
     "terrain": "folds",
     "label": "Creative studio"
+  },
+  "philosophy": {
+    "terrain": "culture",
+    "label": "Research journal"
   }
 }

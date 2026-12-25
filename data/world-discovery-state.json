@@ -323,5 +323,12 @@
       "frontier/5"
     ],
     "rehomeSignature": "patterns-and-life,curiosity-and-play:full,tools-and-infrastructure:full,ideas-and-inquiry,worlds-and-games,places-and-maps,machines-and-minds,images-and-motion,frontier"
+  },
+  "philosophy": {
+    "url": "https://philosophy.alirezaafshan.com",
+    "everHealthy": true,
+    "failedSince": null,
+    "systemId": "ideas-and-inquiry",
+    "orbitSlot": 5
   }
 }
