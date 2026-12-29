@@ -19,6 +19,12 @@ The second command prints nothing on a byte-for-byte match. The scripts use only
 
 Tape 105 contains the four original performances. Basil and Moss chose the same orders. Tapes 106 through 361 replay those fixed orders under each register policy, giving 4,096 additional rows. We selected tape 278 after seeing the outcomes. Open [the replay](https://alirezaafshan.com/middle-management/index.html?ed=2#factory) to inspect that reversal. To replace a script, edit a copy of `cast.js` and give the new run its own results file.
 
+## Who should understudy Basil?
+
+Run `python3 docs/middle-management/coverage.py` from the repository root. The script reads the published CSV, checks the replay keys and the 140-widget threshold, and prints the tapes each script adds to Basil’s successes. Each tape counts once within a register policy. Tape 105 and the second casting are excluded.
+
+This is a retrospective comparison. A selector with perfect foresight could meet quota on 209 of 256 tapes without a register, compared with 207 for Basil alone. The comparison gives an upper bound for choosing one of these four scripts before the shift. It measures overlap in fulfilled contracts. [Lennart Meincke’s preprint](https://doi.org/10.2139/ssrn.7829959) measures overlap in product ideas.
+
 ## The second casting
 
 Four new directors played Basil on tape 105. Read the [brief and prediction](second-casting.txt), then run the [eight replays](second.cjs). The full responses are preserved in submission order. This is a separate exercise with no new rows in the first CSV.

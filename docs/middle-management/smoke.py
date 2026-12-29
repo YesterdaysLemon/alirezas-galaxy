@@ -16,7 +16,11 @@ def get(path):
 def verify(path,check):
  if check.encode() not in get(path):raise RuntimeError('Missing expected content in '+path)
  print('OK',path or '/')
-for path,text in [('', 'The missing factory'),('index.html','clerk.svg'),('archive.html','FN-01'),('stage.js?v=2','secondCasting()'),('the-missing-factory.html','middle-management.html#second'),('read-tr-01.html','id="opt-out"'),('read-es-02.html','id="trap"'),('read-wp-03.html','id="ward-circle"'),('read-art-04.html','id="clock"'),('read-essay.html','id="uuid"'),('read-lido.html','id="fork"'),('read-posi.html','id="cybersyn"'),('read-changelog.html','Three loose citations'),('read-glossary.html','id="fringe-locking"'),('middle-management.html','Run shift 1'),('the-missing-factory.html','middle-management.html#factory'),('reader.css?v=2','.mast h1'),('lexicon.js?v=2','All terms'),('changes.json?v=2','The second casting')]:verify(path,text)
+for path,text in [('', 'The missing factory'),('index.html','clerk.svg'),('archive.html','FN-01'),('stage.js?v=2','secondCasting()'),('the-missing-factory.html','middle-management.html#second'),('read-tr-01.html','id="opt-out"'),('read-es-02.html','id="trap"'),('read-wp-03.html','id="ward-circle"'),('read-art-04.html','id="clock"'),('read-essay.html','id="uuid"'),('read-lido.html','id="fork"'),('read-posi.html','id="cybersyn"'),('read-changelog.html','Three loose citations'),('read-glossary.html','id="fringe-locking"'),('middle-management.html','Run shift 1'),('the-missing-factory.html','middle-management.html#factory'),('reader.css?v=2','.mast h1'),('lexicon.js?v=2','All terms'),('changes.json?v=3','The second casting')]:verify(path,text)
+verify('read-changelog.html', '10.2139/ssrn.7829959')
+verify('read-essay.html', 'read-changelog.html#meincke')
+verify('the-missing-factory.html', 'id="understudy"')
+verify('changes.json?v=3', 'Who should understudy Basil?')
 if a.with_instruments:
  verify('read-art-04.html','instruments.html#/art-04')
  verify('instruments.html','<script')

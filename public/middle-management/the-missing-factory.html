@@ -34,13 +34,14 @@
 <article>
 <p class="metadata">FN-01 · 17 December 2026 · Alireza Afshan &amp; Codex</p>
 <h1>The missing factory</h1>
-<p>On tape 278, a replay we chose after seeing the results, Basil ordered a factory at the second bell. It cost nine widgets. There were six in stores. At the third bell, Basil hired a mouse.</p>
+<p>Basil, the mouse in charge of the mill, had twelve shifts to deliver 140 widgets. At the second bell Basil ordered a second factory. It cost nine widgets. There were six in stores. At the third bell, Basil hired a mouse.</p>
 <p>By the end of the play, the workforce had doubled. Nobody had asked for the factory again.</p>
+<p class="note">This happened in <em>Middle Management</em>, our factory game. A tape fixes the power supply and the fault rate for each shift. We chose this replay, tape 278, after seeing the results.</p>
 <p><a href="index.html?ed=2#factory">Replay the scene</a> · <a href="index.html?ed=2">Run your own mill</a> · <a href="archive.html?ed=2">Read the papers</a></p>
 <img src="works.svg" width="960" height="185" style="width:100%;height:auto" alt="The mill and the mice who run it.">
 <h2>Four directors, three scripts</h2>
-<p>We wanted to see what a change in a performance review could do to a production. Four separate sessions of the same AI assistant each played a mouse with a contract to deliver 140 widgets in twelve shifts. Each got the same rules and the same forecast, tape 105. Each wrote all twelve orders at once. The game then did the arithmetic.</p>
-<p>The two pairs got different review criteria. Before casting, we wrote down a prediction that the pair reviewed on gross output would ship fewer widgets on average. The names also varied. The full prompt and each director’s memo are in <a href="index.html?ed=2#players">Cast &amp; results</a>.</p>
+<p>We gave the same job to four separate sessions of one AI assistant. Each played a mouse directing the mill. Each got the same contract, the same rules and the same forecast, tape 105. The directors wrote all twelve orders in advance. The game did the arithmetic.</p>
+<p>Penny and Clove would be reviewed at the press, where even a crooked widget counts. Basil and Moss would be reviewed at the dock, where only good widgets shipped count. Before casting, we wrote down a prediction that the pair reviewed on gross output would ship fewer widgets on average. The names also varied. The full prompt and each director’s memo are in <a href="index.html?ed=2#players">Cast &amp; results</a>.</p>
 <div class="table" tabindex="0"><table><thead><tr><th>Mouse</th><th>Review</th><th>Stamped</th><th>Scrap</th><th>Invested</th><th>Sent</th></tr></thead>
 <tbody>
 <tr><td>Penny</td><td>Press</td><td>254</td><td>61</td><td>53</td><td>140</td></tr>
@@ -60,8 +61,8 @@
 <tr><td>Paper</td><td>163</td><td>163.1</td><td>241 / 256</td></tr>
 <tr><td>Full-time</td><td>122</td><td>114.9</td><td>0 / 256</td></tr>
 <tr><td>On-call</td><td>144</td><td>160.3</td><td>214 / 256</td></tr></tbody></table></div>
-<p>On tape 278, a note in the register got a second factory built on the third bell. A full-time clerk got the same factory built and still missed the contract. The foremouse had planned the shifts assuming those paws would be on the line.</p>
-<p>If Basil had known a mouse would spend every shift keeping the minutes, would Basil have written the same play?</p>
+<p>On tape 278, a note in the register got a second factory built on the third bell. A full-time clerk got the same factory built and still missed the contract. Basil had planned the shifts assuming those paws would be on the line.</p>
+<p>If we told Basil about the missing pair of paws in advance, would we get the same orders?</p>
 <h2 id="second">The second casting</h2>
 <p>We asked.</p>
 <p>Four fresh assistant sessions played Basil. Same name this time, same twelve bells, same forecast on tape 105. All four directors answered to the dock. We changed one sentence in the brief.</p>
@@ -82,6 +83,21 @@
 <p>At the fifth bell the mill with the clerk ships four more. It has gone from three behind to one ahead. A second small advantage appears after bell seven. The mill with the clerk has a single unit of charge left, the other has none. That difference survives until the weak grid at bell eleven, when it buys one more delivery. Final score, 165 to 163.</p>
 <p>The clerk spent the entire afternoon keeping a register in which no purchase ever had to wait.</p>
 <p><a href="index.html?ed=2#second">Play the second casting</a> · <a href="https://github.com/YesterdaysLemon/alirezas-galaxy/blob/main/docs/middle-management/second-casting.txt">Brief and prediction</a> · <a href="https://github.com/YesterdaysLemon/alirezas-galaxy/blob/main/docs/middle-management/second.cjs">Orders, memos and replay code</a></p>
+<h2 id="understudy">Who should understudy Basil?</h2>
+<p>Suppose we keep two scripts in the office. On how many of the 256 weather tapes does at least one of them deliver the order?</p>
+<p>Go back to the first cast, with no register. Basil made quota on 207 tapes. Moss made quota on 207. The personnel office has received two excellent applications for the same 207 afternoons.</p>
+<p>Clove made quota on only 110. Two of them were afternoons Basil needed off. On tape 278 Clove delivered 144 to Basil’s 104. On tape 279 it was 141 to 108. Penny, with 123 successes, covered only the first of those two. There were no other rescues.</p>
+<div class="table" tabindex="0" role="region" aria-label="Tapes with at least one successful script out of 256 replays">
+<table><thead><tr><th scope="col">Register</th><th scope="col">Basil alone</th><th scope="col">Any of four</th><th scope="col">Who adds a tape?</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>207</td><td>209</td><td>Clove adds two. Penny also covers one of them.</td></tr>
+<tr><th scope="row">Paper</th><td>241</td><td>241</td><td>Nobody</td></tr>
+<tr><th scope="row">Full-time</th><td>0</td><td>21</td><td>Penny adds 21.</td></tr>
+<tr><th scope="row">On-call</th><td>214</td><td>214</td><td>Nobody</td></tr>
+</tbody></table></div>
+<p>Give the mill a free paper register and Basil no longer needs a substitute on either afternoon. Give the job of keeping it to a full-time clerk and only Penny ever makes quota.</p>
+<p>We asked this question after reading <a href="read-changelog.html?ed=2#meincke">Lennart Meincke’s study of overlapping ideas</a>. Here we counted overlapping successes on the original replays. The count gives us the best we could do if we picked a script with the receipts in front of us. The mill would like a decision before the first bell.</p>
+<p class="note">To check the count in the <a href="results.csv">published CSV</a>, keep only replay rows with <code>met_contract</code> equal to 1. For each register, count distinct tape numbers first for Basil and then for the whole cast. <a href="https://github.com/YesterdaysLemon/alirezas-galaxy/blob/main/docs/middle-management/coverage.py">Counting script</a>.</p>
 <h2>What the prop can tell us</h2>
 <p>We can rerun the arithmetic exactly. We can’t infer how a population of managers would behave from either set of three distinct scripts, or count the weather replays as fresh performances. The register also changes which purchase takes priority. This tests what happens when a memory takes precedence over a new instruction.</p>
 <p>For the method, see <a href="read-lido.html?ed=2#fork">Software Lidocaine</a>. For the politics of an exception reaching the right desk, see <a href="read-posi.html?ed=2#cybersyn">POSIWID</a>.</p>

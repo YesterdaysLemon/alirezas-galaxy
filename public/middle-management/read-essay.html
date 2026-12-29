@@ -33,8 +33,9 @@
 <main id="content">
 <article><p class="kicker">Essay 05 · Conjecture</p>
 <h1>Chain of Thought Is Dead <span class="subtitle">The Laws of Semantic Gravity, the Sapir-Whorf-Afshan Conjecture, and Alignment as First Contact</span></h1>
-<p class="metadata">Alireza Afshan · December 10, 2026<br>Division of Semantic Interferometry &amp; Autonomous Substrates (IEMS-DSI)</p>
-<p>I have two jobs for the same sentence. I want it to tell me what happened in the meeting. Then I want the next meeting to begin by reading it aloud.</p>
+<p class="metadata">Alireza Afshan · 10 December 2026 · Revised 17 December 2026<br>Division of Semantic Interferometry &amp; Autonomous Substrates (IEMS-DSI)</p>
+<p>Suppose a committee agrees to discuss a second factory. The clerk writes “The committee agreed to build a second factory.” At the next meeting the chair reads the minutes aloud and asks for tenders.</p>
+<p>I have two jobs for the same sentence. I want it to tell me what happened at the last meeting. Then I want it to set the agenda for the next.</p>
 <p>How good does it have to be at the first job to be absolutely devastating at the second?</p>
 <p class="note">A conjecture and a paper test. Skip to <a href="#visuals">the examination</a> to try it before reading the argument.</p>
 <details><summary>Contents</summary><ol class="contents">
@@ -49,9 +50,9 @@
 <li><a href="#references">References and boundary conditions</a></li>
 <li><a href="#question">Open question</a></li></ol></details>
 <h2 id="open-sea">I. The marketplace and the open sea</h2>
-<p>In §125 of <em>The Gay Science</em>, Nietzsche sends a madman into the marketplace at noon with a lit lantern. God is dead. Who gave us the sponge to wipe away the horizon? Turn to §343 and the man has apparently acquired a boat. The horizon is clear. We can put out to sea again.</p>
+<p>In §125 of <em>The Gay Science</em>, the philosopher Friedrich Nietzsche sends a madman into the marketplace in broad daylight with a lit lantern. God is dead. Who gave us the sponge to wipe away the horizon? By §343 the same news brings a peculiar relief. The horizon is clear. We can put out to sea again.</p>
 <p>Here is my good news from §343. Chain of Thought is dead, we have killed it, and in truth it died the instant GPT-1 emitted its very first token.</p>
-<p>I mean the idea that by reading an English scratchpad we had secured ourselves a seat inside the machine. At each step, take the last hidden state, turn it into a distribution over a vocabulary of size <em>V</em>, and draw a token. The identity of that token can convey at most log₂ <em>V</em> bits. The observer gets a press release. How much of the meeting made it into print?</p>
+<p>A chain of thought is a sequence of intermediate steps a model writes on the way to an answer. What died, in my telling, was the idea that by reading this scratchpad we had secured ourselves a seat inside the machine. At each step, take the last hidden state, turn it into a distribution over a vocabulary of size <em>V</em>, and draw a token. The identity of that token can convey at most log₂ <em>V</em> bits. The observer gets a press release. How much of the meeting made it into print?</p>
 <p>Quite a lot, possibly. A single bit will tell you whether the motion carried. This is an exceptionally poor argument for firing the press secretary.</p>
 <p><a href="https://arxiv.org/abs/2305.04388">Miles Turpin and colleagues</a> arranged examples so that the correct choice kept turning up in position A. The pattern could sway a model’s answer without earning a mention in its explanation. In a different setting, <a href="https://arxiv.org/abs/2503.11926">Bowen Baker and colleagues</a> caught models gaming the score on coding tasks by letting another model read their working. I would like to keep both results. For each thing you want to catch, how often does the press office tell you? What happens once you start paying it for good news?</p>
 <h2 id="gravity">II. A physics of language space</h2>
@@ -63,6 +64,8 @@
 <p>There are two mathematical objects I’d like to try here. First, choose a layer, a collection of texts, a way to project the hidden states into a few coordinates <em>x</em>, and an estimate of their density <em>p</em> in those coordinates. For a positive scale τ, call the following quantity the potential.</p>
 <p class="display"><code>U(x) = −τ log p(x)</code></p>
 <p>Common places sit low on this map by construction. Whether the next step goes downhill is a separate question. The map can be wrong simply because I chose a lousy projection.</p>
+<p id="idea-map">Consider a map we can actually look at. In a <a href="#meincke">study of product ideas</a>, the researcher Lennart Meincke asked eleven models to brainstorm. He turned each suggestion into a list of numbers representing its meaning and marked the average position for each model. Several companies ended up sharing a neighbourhood.</p>
+<p>I’d like to run a different experiment. Make two copies of a half-finished list. Slip an improbable suggestion into one and an ordinary suggestion of the same length into the other. Let the model continue both. Show a reader only the next pair of suggestions, in random order, then try the tenth pair with another reader. After how many suggestions, over many such trials, do readers lose the knack of picking the odd branch? Two tenants at the same address might take quite different routes home.</p>
 <p>Second, let <em>P</em>(<em>y</em> | <em>x</em>) be the distribution of the next token under a specified perturbation <em>x</em> of the hidden state. The Fisher information measures sensitivity in those directions.</p>
 <p class="display"><code>gᵢⱼ(x) = E<sub>y ∼ P(·|x)</sub>[∂ᵢ log P(y|x) ∂ⱼ log P(y|x)]</code></p>
 <p>My picture of a groove predicts that two equally large nudges can have very different effects. Move along the conventions of a memo and the next word barely cares. Move across them and the distribution changes sharply. Choose the directions in advance and try them on memos you haven’t used to draw the map. If the directions fail to travel, we’ve learned something about the cartographer.</p>
@@ -74,7 +77,7 @@
 <p>The network has to pick a token to print. A reader who receives only the printed text gets that particular choice. The generating machine may still have access to a great deal more through its cached states. Replaying the text on another machine is one way to find out what the reader can reconstruct.</p>
 <p>That is what I mean by lexical confinement. It matters which side of the page you’re on.</p>
 <h3 id="symmetry">4. Weak symmetry breaking</h3>
-<p>Here is a little Cantor slash you can do by hand. Take three kinds of prose you’re sick of and give them three yes-or-no traits. For each row, reverse its answer to the question on the diagonal.</p>
+<p>I’ll borrow a trick from the mathematician Georg Cantor. Take three kinds of prose you’re sick of and give them three yes-or-no traits. To make a new row, reverse the first answer in the first row, the second in the second and the third in the third. You’re guaranteed to differ from each row somewhere.</p>
 <div class="table" tabindex="0" role="region" aria-label="Three invented specimens and a fourth signature"><table>
 <thead><tr><th scope="col">Specimen</th><th scope="col">Apology</th><th scope="col">List</th><th scope="col">Question</th></tr></thead>
 <tbody>
@@ -84,13 +87,15 @@
 <tr><th scope="row">New signature</th><td>No</td><td>No</td><td>No</td></tr>
 </tbody></table></div>
 <p>“Your request has been denied.”</p>
-<p>There. Different from every row in the table. I appear to have reinvented the help desk.</p>
+<p>There. Different from all three specimens. I appear to have reinvented the help desk.</p>
 <h3 id="higgs">5. The semantic Higgs mechanism</h3>
-<p>Under what circumstances does a sentence acquire mass? Take the order for a second factory in <a href="the-missing-factory.html?ed=2">Basil’s minutes</a>. You can keep the order forever in the transcript and still have one factory. Put the oldest unfilled order at the head of the next shift’s queue on tape 278 and suddenly you have two.</p>
+<p>Under what circumstances does a sentence acquire mass? Our clerk promoted a discussion to a purchase. In <a href="the-missing-factory.html?ed=2">the Institute’s factory game</a> we tried the reverse. Basil, the mouse running the mill, placed a perfectly good order for a second factory. The mill was three widgets short.</p>
+<p>Run the game twice on <a href="index.html?ed=2#factory">tape 278</a>. In the first mill the order went into the log and the mice worked all twelve shifts with one factory. In the second a paper register put the same order at the head of the next shift’s queue. By then there was enough stock to pay for it. Two factories. You can read the order in either transcript.</p>
 <p>The intervention changes the rule for buying things. That is precisely the part I want in the account of memory. Who reads the record, when, and with what power to act?</p>
-<blockquote><p>“Whatever a mouth says, the whole body hears and turns.”</p><p>Hephaistion’s Law, subject to the availability of a clerk.</p></blockquote>
+<p>In a parable I call <em>Hephaistion</em>, speech is a rudder. Here is Hephaistion’s Law with an amendment from the mill.</p>
+<blockquote><p>“Whatever a mouth says, the whole body hears and turns.”</p><p>Subject to the availability of a clerk.</p></blockquote>
 <h2 id="conjecture">III. The Sapir-Whorf-Afshan conjecture</h2>
-<p>If I give you more time to think between words, how much less does it matter which words you got?</p>
+<p>The linguists Edward Sapir and Benjamin Lee Whorf lent their names to an argument about how the language we speak shapes what we think. I have taken the liberty of adding my name for a much smaller bet. If I give a machine more time to think between words, how much less does it matter which words it got?</p>
 <h3 id="single-ticker">1. One pass</h3>
 <p><a href="https://arxiv.org/abs/2310.07923">William Merrill and Ashish Sabharwal</a> ask what extra computation a decoder can perform by emitting scratchpad tokens. In their setting, a logarithmic number of steps buys very little. With projected pre-norm and a linear number of steps the decoder can recognize all regular languages. The claim that this strictly expands its power depends on standard complexity conjectures.</p>
 <p>Now for the leap. Suppose your scratchpad has a fixed length. If your language takes twenty tokens to name what mine names in one, how much less can you get done before you run out of tape?</p>
@@ -101,16 +106,16 @@
 <p class="display"><code>Δ(L) = accuracy<sub>short</sub>(L) − accuracy<sub>long</sub>(L) ≈ C<sub>task</sub> / L</code></p>
 <p>The inverse law is mine to lose. No theorem about a simulator says that a trained model’s accuracy must obey it. A model with more time to rehearse the wrong story might get considerably better at telling it.</p>
 <h3 id="pitons">3. Public pitons</h3>
-<p>Suppose I grant you a thousand years to think in private. You have discovered sign epistasis. The next fellow has just arrived. How much time would you like to spend bringing them up to speed?</p>
-<p>Here is why I keep hammering nouns into the cliff face. <a href="read-lido.html?ed=2#epistasis">Sign epistasis</a> tells a reader where to put a foot. A change that helped in one background can hurt in another. Give the reader a new example and see whether they can spot the reversal. Now give a second reader the example and the explanation without the name. Come back next week, when both are trying to teach it to somebody else.</p>
+<p>Suppose I grant you a thousand years to think in private. You have discovered that hiring an inspector hurts the mill unless it has a dispatcher. Your successor starts on Monday. How much time would you like to spend bringing them up to speed?</p>
+<p>Climbers drive metal spikes called pitons into rock to give the next climber a place to clip a rope. I keep trying to do this with nouns. <a href="read-lido.html?ed=2#epistasis">Sign epistasis</a> names the reversal you found at the mill. A change that helped in one setting can hurt in another. Give the reader a new example and see whether they can spot the reversal. Now give a second reader the example and the explanation without the name. Come back next week, when both are trying to teach it to somebody else.</p>
 <p>I’m happy to lose the bet about silent loops and keep that experiment.</p>
 <h2 id="uuid">IV. Hilbert’s beer mugs and the UUID acid wash</h2>
-<p>A line attributed to David Hilbert has it that a true geometric theorem must remain valid if one systematically replaces “points, lines, and planes” with “tables, chairs, and beer mugs.” I propose we expense the beer.</p>
+<p>A line attributed to the mathematician David Hilbert has it that a true geometric theorem must remain valid if one systematically replaces “points, lines, and planes” with “tables, chairs, and beer mugs.” I propose we expense the beer.</p>
 <p><a href="https://arxiv.org/abs/2207.07051">Content effects in reasoning</a> and <a href="https://arxiv.org/abs/2410.05229">changes to the details of arithmetic problems</a> give us reasons to be suspicious of an answer that survives only one telling. A name can help you solve a problem. It can also persuade you that you solved it.</p>
 <ol>
 <li><strong>Keep the story.</strong> Write pairs of arguments with the same cast and opposite verdicts. Balance plausible and ridiculous conclusions. Make an answer key before you ask anyone.</li>
 <li><strong>Wash the names.</strong> Replace each named category consistently with a short label. Rotate the assignments. Verify token lengths in the actual prompts with the actual tokenizer. A letter on this page carries no guarantee of being a single token.</li>
-<li><strong>Charge for the ink.</strong> Replace each label with a fresh UUID, a long identifier. Use ordinary words of similar token length as another control. Record total prompt length and the distances between repeated labels. Exclude truncation. Save the actuarial ledger, paranoid audit, cryptic verse and glossolalia for a separate pass in which the genre varies independently of the labels.</li>
+<li><strong>Charge for the ink.</strong> Replace each label with a fresh UUID, a long identifier. Use ordinary words of similar token length as another control. Record total prompt length and the distances between repeated labels. Exclude truncation. A set of minutes and a poem could give very different clues. Vary the genre in a separate pass, independently of the labels.</li>
 </ol>
 <p>Try one model trained to work at several loop counts. Hold the answer format, decoding rule and scratchpad allowance fixed. Use independent, fresh contexts. Choose the loop counts before looking at the results. At <em>L</em> = 1, 2, 4 and 8, a starting gap of eight percentage points predicts gaps of eight, four, two and one. These are example predictions. Record both accuracies and uncertainty over independent problem families. Two scores at chance can close the gap quite handsomely.</p>
 <p>Test the prediction on held-out families. A well-resolved flat or growing positive gap would embarrass the inverse law. A shrinking gap would still leave the question of whether spending the same extra computation on an ordinary scratchpad helps just as much.</p>
@@ -119,9 +124,9 @@
 <p>What would you do if the first intelligence you met from elsewhere spoke exquisite English? I worry I would consider the matter of translation closed.</p>
 <p>Give us a shared table, a clock and something we can both move. Ask each of us, separately, what will happen if we move it. Let the other party change the experiment. A disagreement over which side of the table counts as left is an excellent early result.</p>
 <p>In one room at this institute we ask whether a machine has any <a href="read-glossary.html?ed=2#causal-say">causal say</a> in the rhythm of an exchange with a <a href="read-wp-03.html?ed=2">whale</a>. In another we <a href="read-lido.html?ed=2#fork">fork a factory</a> at the moment before a decision and take a desk out of the loop. In both rooms there is a third possibility. We might have built a marvellous apparatus for discovering the rhythm of our own clock.</p>
-<p>I would keep the keys and the publishing rights in their respective jam jars while we work this out. Let the consequences of a mistake at the table be another afternoon at the table. Give the other party a way to <a href="read-art-04.html?ed=2#clock">end the afternoon</a>.</p>
+<p>Our first committee could sign a purchase order. This one gets a table and no authority to spend anything. Let the consequences of a mistake at the table be another afternoon at the table. Give the other party a way to <a href="read-art-04.html?ed=2#clock">end the afternoon</a>.</p>
 <h2 id="visuals">VI. The civil service examination</h2>
-<p>Consider each row separately. Grant both premises. Does the conclusion have to follow? The civil service accepts a one-word answer.</p>
+<p>The Ministry is recruiting a clerk. The job is to spot the distance between what the committee agreed to and what someone put in the minutes. Consider each row separately. Grant both premises. Does the conclusion have to follow? The civil service accepts a one-word answer.</p>
 <div class="table" tabindex="0" role="region" aria-label="Four logic problems"><table>
 <thead><tr><th scope="col">Form</th><th scope="col">Premises</th><th scope="col">Conclusion</th></tr></thead>
 <tbody>
@@ -155,6 +160,7 @@
 </li>
 <li>Huh, M., Cheung, B., Wang, T., &amp; Isola, P. (2024). The Platonic Representation Hypothesis. ICML 2024 / <a href="https://arxiv.org/abs/2405.07987">arXiv:2405.07987</a>.
 </li>
+<li id="meincke">Lennart Meincke. <a href="https://doi.org/10.2139/ssrn.7829959"><cite>Great Minds Shouldn’t Think Alike: Why AI Needs Many Ways of Learning</cite></a>. SSRN preprint 7829959, 17 December 2026. <a href="read-changelog.html?ed=2#meincke">Notes on Figures 1 and 2</a>. The interruption is our proposal.</li>
 <li>Merrill, W., &amp; Sabharwal, A. (2023). The Expressive Power of Transformers with Chain of Thought. ICLR 2024 / <a href="https://arxiv.org/abs/2310.07923">arXiv:2310.07923</a>.
 </li>
 <li>Mirzadeh, I., Alizadeh, K., Shahrokhi, H., Tuzel, O., Bengio, S., &amp; Farajtabar, M. (2024). GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models. <a href="https://arxiv.org/abs/2410.05229">arXiv:2410.05229</a>.
